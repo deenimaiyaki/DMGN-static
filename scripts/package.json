@@ -1,0 +1,6 @@
+
+{
+  "scripts": {
+    "build": "node scripts/build.js && node scripts/build-portal.js"
+  }
+}
