@@ -1,114 +1,336 @@
-<!-- DMGN VENTURES ENHANCEMENT PATCH
-Keep the existing page content and assets. Insert the HTML toolbar immediately
-inside .shell.stack-lg before the first venture <article>. Add the CSS to
-main.css (or a page-level style block), and place the JavaScript before </body>.
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="description" content="Explore DMGN ventures across creative production, communication services and travel. Discover services and send an enquiry to the right team.">
+  <title>DMGN Ventures | Explore the Network</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --color-background: #0a0a0c;
+      --color-surface: #151519;
+      --color-surface-raised: #1d1d23;
+      --color-text: #f4f4f4;
+      --color-muted: #b4b4bd;
+      --color-accent: #d4af37;
+      --color-green: #006400;
+      --color-border: rgba(255,255,255,.16);
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--color-background); color: var(--color-text); line-height: 1.6; }
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(10,10,12,.94); border-bottom: 1px solid var(--color-border); backdrop-filter: blur(14px); }
+    .nav-wrap { max-width: 1120px; margin: auto; padding: .85rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .brand { text-decoration:none; font-weight:800; letter-spacing:.08em; }
+    .brand span { color: var(--color-accent); }
+    .nav-links { display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap; }
+    .nav-links a { color:var(--color-muted); text-decoration:none; font-size:.94rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color:var(--color-accent); }
+    .menu-toggle { display:none; border:1px solid var(--color-border); background:transparent; color:var(--color-text); border-radius:10px; padding:.45rem .7rem; }
+    .container { width:min(1120px, calc(100% - 2rem)); margin-inline:auto; }
+    .hero { padding:clamp(4rem, 10vw, 7.5rem) 0 3.5rem; background:radial-gradient(ellipse at 80% 20%, rgba(0,100,0,.28), transparent 48%), linear-gradient(135deg,#101014,#09090b); }
+    .eyebrow { color:var(--color-accent); text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:700; margin:0 0 .7rem; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(2.6rem,7vw,5.4rem); line-height:1.02; max-width:850px; margin-bottom:1.1rem; letter-spacing:-.045em; }
+    .hero-copy { max-width:680px; color:var(--color-muted); font-size:1.08rem; }
+    .hero-actions { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.6rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.78rem 1.15rem; border-radius:999px; text-decoration:none; font-weight:700; border:1px solid var(--color-accent); cursor:pointer; }
+    .btn--primary { background:var(--color-accent); color:#17130a; }
+    .btn--secondary { color:var(--color-text); background:transparent; }
+    main { padding:3rem 0 5rem; }
+    .ventures-tools { display:grid; gap:1rem; margin:0 0 2rem; padding:1.3rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius); }
+    .ventures-tools__heading,.ventures-tools__footer { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .ventures-tools__heading h2 { margin:0; font-size:clamp(1.5rem,3vw,2rem); }
+    #venture-count { color:var(--color-muted); margin:0; font-size:.92rem; }
+    .ventures-search input { box-sizing:border-box; width:100%; padding:.9rem 1rem; border:1px solid var(--color-border); border-radius:999px; background:#0d0d10; color:inherit; font:inherit; }
+    .ventures-search input::placeholder { color:#898994; }
+    .ventures-filters { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .ventures-filter { padding:.58rem 1rem; border:1px solid var(--color-border); border-radius:999px; background:transparent; color:inherit; font:inherit; cursor:pointer; transition:background .2s ease,color .2s ease,border-color .2s ease; }
+    .ventures-filter[aria-pressed="true"] { background:var(--color-accent); color:#17130a; border-color:var(--color-accent); }
+    .ventures-tools__footer { color:var(--color-muted); font-size:.9rem; }
+    .link-arrow { border:0; background:transparent; color:var(--color-accent); text-decoration:underline; cursor:pointer; padding:.25rem; }
+    .venture-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+    .venture-card { min-width:0; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius); overflow:hidden; scroll-margin-top:6rem; display:flex; flex-direction:column; }
+    .venture-card[hidden] { display:none!important; }
+    .venture-art { min-height:175px; display:grid; place-items:center; background:linear-gradient(135deg,rgba(0,100,0,.7),rgba(212,175,55,.17)),#19191f; font-size:3.4rem; }
+    .venture-content { padding:1.35rem; display:flex; flex-direction:column; flex:1; }
+    .venture-content h3 { font-size:1.45rem; margin-bottom:.5rem; }
+    .venture-content p { color:var(--color-muted); }
+    .venture-tag { display:inline-flex; width:max-content; color:var(--color-accent); border:1px solid rgba(212,175,55,.4); border-radius:999px; padding:.2rem .65rem; font-size:.76rem; margin-bottom:.85rem; }
+    .venture-details { margin:.4rem 0 1rem; padding-top:.85rem; border-top:1px solid var(--color-border); }
+    .venture-details summary { cursor:pointer; font-weight:650; }
+    .venture-details ul { padding-left:1.2rem; color:var(--color-muted); }
+    .venture-content .btn { margin-top:auto; }
+    .ventures-empty { padding:1.7rem; border:1px dashed var(--color-border); border-radius:var(--radius); text-align:center; }
+    .ventures-empty[hidden] { display:none!important; }
+    .enquiry { margin-top:3rem; padding:clamp(1.3rem,4vw,2.4rem); background:linear-gradient(135deg,rgba(0,100,0,.22),rgba(212,175,55,.08)); border:1px solid var(--color-border); border-radius:var(--radius); }
+    .enquiry p { color:var(--color-muted); max-width:650px; }
+    .site-footer { border-top:1px solid var(--color-border); padding:2rem 0; color:var(--color-muted); }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .visually-hidden { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    :focus-visible { outline:3px solid var(--color-accent); outline-offset:3px; }
+    @media(max-width:800px) { .venture-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:600px) {
+      .menu-toggle { display:inline-flex; }
+      .nav-links { display:none; position:absolute; top:100%; left:0; right:0; padding:1rem 1.25rem; background:#101014; border-bottom:1px solid var(--color-border); flex-direction:column; align-items:flex-start; }
+      .nav-links.is-open { display:flex; }
+      .venture-grid { grid-template-columns:1fr; }
+      .ventures-tools__heading { align-items:flex-start; flex-direction:column; }
+      .ventures-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ventures-filter { width:100%; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="DMGN home">DMGN<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#enquiry">Enquiries</a>
+        <a href="mailto:contactdmgn@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- 1. Insert this toolbar before the first venture article -->
-<div class="ventures-tools" aria-label="Find a venture">
-  <div class="ventures-tools__heading">
-    <div><p class="eyebrow">Explore the network</p><h2>Find the right DMGN venture.</h2></div>
-    <p id="venture-count" aria-live="polite">Showing 3 ventures</p>
-  </div>
-  <label class="ventures-search">
-    <span class="visually-hidden">Search ventures</span>
-    <input id="venture-search" type="search" placeholder="Search ventures or services…" autocomplete="off">
-  </label>
-  <div class="ventures-filters" role="group" aria-label="Filter ventures">
-    <button type="button" class="ventures-filter" data-filter="all" aria-pressed="true">All ventures</button>
-    <button type="button" class="ventures-filter" data-filter="creative" aria-pressed="false">Creative</button>
-    <button type="button" class="ventures-filter" data-filter="communication" aria-pressed="false">Communication</button>
-    <button type="button" class="ventures-filter" data-filter="travel" aria-pressed="false">Travel</button>
-  </div>
-  <div class="ventures-tools__footer">
-    <span class="text-muted">Search by venture name or service.</span>
-    <button type="button" class="link-arrow" id="venture-reset">Clear search and filters</button>
-  </div>
-</div>
-<div class="ventures-empty" id="venture-empty" hidden>
-  <h3>No matching venture found</h3>
-  <p class="text-muted">Try another keyword or clear the filters to see all DMGN ventures.</p>
-  <button class="btn btn--primary" id="empty-reset" type="button">Show all ventures</button>
-</div>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Deeni Maiyaki Global Network</p>
+      <h1>We create ventures that move people.</h1>
+      <p class="hero-copy">Explore the DMGN network: creative production, communication services and travel support. Find the venture that fits your needs and contact the appropriate team.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#ventures">Explore ventures</a>
+        <a class="btn btn--secondary" href="mailto:contactdmgn@gmail.com">Talk to DMGN</a>
+      </div>
+    </div>
+  </section>
 
-<!-- 2. Add data attributes to each existing article:
-     Creative Hub: data-category="creative" data-search="video photography graphic design music sound production"
-     Connect:      data-category="communication" data-search="mobile data airtime bills tv subscriptions utilities community"
-     Travel:       data-category="travel" data-search="travel tours planning booking"
-     Add class="venture-card" to each article. -->
+  <main class="container" id="ventures">
+    <div class="ventures-tools" aria-label="Find a venture">
+      <div class="ventures-tools__heading">
+        <div><p class="eyebrow">Explore the network</p><h2>Find the right DMGN venture.</h2></div>
+        <p id="venture-count" aria-live="polite">Showing 3 ventures</p>
+      </div>
+      <label class="ventures-search">
+        <span class="visually-hidden">Search ventures</span>
+        <input id="venture-search" type="search" placeholder="Search ventures or services…" autocomplete="off">
+      </label>
+      <div class="ventures-filters" role="group" aria-label="Filter ventures">
+        <button type="button" class="ventures-filter" data-filter="all" aria-pressed="true">All ventures</button>
+        <button type="button" class="ventures-filter" data-filter="creative" aria-pressed="false">Creative</button>
+        <button type="button" class="ventures-filter" data-filter="communication" aria-pressed="false">Communication</button>
+        <button type="button" class="ventures-filter" data-filter="travel" aria-pressed="false">Travel</button>
+      </div>
+      <div class="ventures-tools__footer">
+        <span>Search by venture name or service.</span>
+        <button type="button" class="link-arrow" id="venture-reset">Clear search and filters</button>
+      </div>
+    </div>
 
-<!-- 3. Optional: insert this details block into each .case__body, before its CTA.
-     Creative Hub:
-<details class="venture-details"><summary>Explore Creative Hub services</summary>
-<ul><li>Video production</li><li>Photography</li><li>Graphic design</li><li>Music and sound</li><li>Content and media production</li></ul></details>
-     Connect:
-<details class="venture-details"><summary>Explore Connect services</summary>
-<ul><li>Mobile data plans</li><li>Airtime top-up</li><li>Bill payments</li><li>TV subscriptions</li><li>Utility payments</li><li>DMGN community network</li></ul></details>
-     Travel:
-<details class="venture-details"><summary>Explore DMGN Travel</summary>
-<p>Travel planning and booking enquiries are handled directly by the DMGN Travel team.</p></details>
--->
+    <div class="ventures-empty" id="venture-empty" hidden>
+      <h3>No matching venture found</h3>
+      <p>Try another keyword or clear the filters to see all DMGN ventures.</p>
+      <button class="btn btn--primary" id="empty-reset" type="button">Show all ventures</button>
+    </div>
 
-<style>
-.ventures-tools{display:grid;gap:1rem;margin:0 0 2rem}
-.ventures-tools__heading,.ventures-tools__footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.ventures-search input{box-sizing:border-box;width:100%;padding:.9rem 1rem;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit}
-.ventures-filters{display:flex;flex-wrap:wrap;gap:.6rem}
-.ventures-filter{padding:.55rem .95rem;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
-.ventures-filter[aria-pressed="true"]{background:var(--color-text,#f4f4f4);color:var(--color-background,#0a0a0c)}
-.venture-card[hidden]{display:none!important}
-.venture-card{scroll-margin-top:6rem}
-.venture-details{margin-top:1rem;padding-top:.85rem;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
-.venture-details summary{cursor:pointer;font-weight:600}
-.venture-details ul{padding-left:1.2rem}
-.ventures-empty{padding:1.5rem;border:1px dashed currentColor;border-radius:1rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+    <div class="venture-grid" id="venture-list">
+      <article class="venture-card" data-category="creative" data-search="video photography graphic design branding music sound production content media">
+        <div class="venture-art" aria-hidden="true">✦</div>
+        <div class="venture-content">
+          <span class="venture-tag">Creative</span>
+          <h3>DMGN Creative Hub</h3>
+          <p>Creative production and brand communication services designed to help ideas become clear, engaging experiences.</p>
+          <details class="venture-details">
+            <summary>Explore Creative Hub services</summary>
+            <ul><li>Video production</li><li>Photography</li><li>Graphic design and branding</li><li>Music and sound</li><li>Content and media production</li></ul>
+          </details>
+          <a class="btn btn--primary venture-cta" href="mailto:contactdmgn@gmail.com?subject=DMGN%20Creative%20Hub%20Enquiry">Request a creative project</a>
+        </div>
+      </article>
 
-<script>
-(function () {
-  "use strict";
-  var search = document.getElementById("venture-search");
-  if (!search) return;
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".venture-card"));
-  var filters = Array.prototype.slice.call(document.querySelectorAll(".ventures-filter"));
-  var count = document.getElementById("venture-count");
-  var empty = document.getElementById("venture-empty");
-  var active = "all";
+      <article class="venture-card" data-category="communication" data-search="mobile data airtime bills tv subscriptions utilities community telecommunications connectivity">
+        <div class="venture-art" aria-hidden="true">⌁</div>
+        <div class="venture-content">
+          <span class="venture-tag">Communication</span>
+          <h3>DMGN Connect</h3>
+          <p>A communication and convenience service concept connecting customers with everyday digital and utility services.</p>
+          <details class="venture-details">
+            <summary>Explore Connect services</summary>
+            <ul><li>Mobile data plans</li><li>Airtime top-up</li><li>Bill payments</li><li>TV subscriptions</li><li>Utility payments</li><li>DMGN community network</li></ul>
+          </details>
+          <a class="btn btn--primary venture-cta" href="mailto:contactdmgn@gmail.com?subject=DMGN%20Connect%20Enquiry">Enquire about Connect</a>
+        </div>
+      </article>
 
-  function update() {
-    var term = search.value.trim().toLowerCase();
-    var shown = 0;
-    cards.forEach(function (card) {
-      var categoryOK = active === "all" || card.dataset.category === active;
-      var haystack = (card.textContent + " " + (card.dataset.search || "")).toLowerCase();
-      var visible = categoryOK && (!term || haystack.indexOf(term) !== -1);
-      card.hidden = !visible;
-      if (visible) shown++;
-    });
-    count.textContent = "Showing " + shown + (shown === 1 ? " venture" : " ventures");
-    empty.hidden = shown !== 0;
-  }
-  filters.forEach(function (button) {
-    button.addEventListener("click", function () {
-      active = button.dataset.filter;
-      filters.forEach(function (item) {
-        item.setAttribute("aria-pressed", String(item === button));
+      <article class="venture-card" data-category="travel" data-search="travel tours planning booking itinerary destination holiday">
+        <div class="venture-art" aria-hidden="true">✈</div>
+        <div class="venture-content">
+          <span class="venture-tag">Travel</span>
+          <h3>DMGN Travel</h3>
+          <p>Travel planning and booking enquiries handled directly by the DMGN Travel team.</p>
+          <details class="venture-details">
+            <summary>Explore DMGN Travel</summary>
+            <p>Contact the team with your destination, travel dates and planning requirements. Availability and booking arrangements are confirmed directly.</p>
+          </details>
+          <a class="btn btn--primary venture-cta" href="mailto:contactdmgn@gmail.com?subject=DMGN%20Travel%20Enquiry">Send a travel enquiry</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="enquiry" id="enquiry">
+      <p class="eyebrow">Start a conversation</p>
+      <h2>Have a project or service enquiry?</h2>
+      <p>Tell us what you need and the DMGN team will direct your enquiry to the relevant venture. This page opens your email application; it does not store submissions on a server.</p>
+      <a class="btn btn--primary" href="mailto:contactdmgn@gmail.com?subject=DMGN%20Venture%20Enquiry">Contact DMGN</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="current-year"></span> Deeni Maiyaki Global Network.</span>
+      <span>We Create Brands That Move People.</span>
+      <a href="https://www.deenimaiyaki.com.ng">www.deenimaiyaki.com.ng</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const search = document.getElementById("venture-search");
+      const cards = Array.from(document.querySelectorAll(".venture-card"));
+      const filters = Array.from(document.querySelectorAll(".ventures-filter"));
+      const count = document.getElementById("venture-count");
+      const empty = document.getElementById("venture-empty");
+      const reset = document.getElementById("venture-reset");
+      const emptyReset = document.getElementById("empty-reset");
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navigation = document.getElementById("primary-navigation");
+      const year = document.getElementById("current-year");
+
+      if (year) year.textContent = new Date().getFullYear();
+
+      if (menuToggle && navigation) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isOpen));
+          navigation.classList.toggle("is-open", !isOpen);
+        });
+
+        navigation.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            menuToggle.setAttribute("aria-expanded", "false");
+            navigation.classList.remove("is-open");
+          });
+        });
+      }
+
+      if (!cards.length || !filters.length || !search) return;
+
+      const allowedCategories = ["all", "creative", "communication", "travel"];
+      const initialParams = new URLSearchParams(window.location.search);
+      let activeCategory = allowedCategories.includes(initialParams.get("category"))
+        ? initialParams.get("category")
+        : "all";
+      let searchTerm = (initialParams.get("q") || "").trim().toLowerCase();
+
+      search.value = initialParams.get("q") || "";
+
+      function setActiveFilter(category) {
+        activeCategory = allowedCategories.includes(category) ? category : "all";
+        filters.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.dataset.filter === activeCategory));
+        });
+      }
+
+      function updateURL() {
+        const url = new URL(window.location.href);
+        if (activeCategory === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", activeCategory);
+
+        if (searchTerm) url.searchParams.set("q", searchTerm);
+        else url.searchParams.delete("q");
+
+        window.history.replaceState({}, "", url);
+      }
+
+      function updateResults(shouldUpdateURL) {
+        let shown = 0;
+
+        cards.forEach(function (card) {
+          const categoryMatches = activeCategory === "all" ||
+            card.dataset.category === activeCategory;
+
+          const searchable = (
+            (card.textContent || "") + " " +
+            (card.dataset.search || "") + " " +
+            (card.dataset.category || "")
+          ).toLowerCase();
+
+          const searchMatches = !searchTerm || searchable.includes(searchTerm);
+          const visible = categoryMatches && searchMatches;
+
+          card.hidden = !visible;
+          if (visible) shown++;
+        });
+
+        if (count) {
+          count.textContent = "Showing " + shown +
+            (shown === 1 ? " venture" : " ventures");
+        }
+
+        if (empty) empty.hidden = shown !== 0;
+        if (shouldUpdateURL) updateURL();
+      }
+
+      function clearAll() {
+        searchTerm = "";
+        search.value = "";
+        setActiveFilter("all");
+        updateResults(true);
+        search.focus();
+      }
+
+      filters.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setActiveFilter(button.dataset.filter);
+          updateResults(true);
+        });
       });
-      update();
-    });
-  });
-  search.addEventListener("input", update);
-  function clearAll() {
-    search.value = "";
-    active = "all";
-    filters.forEach(function (item) {
-      item.setAttribute("aria-pressed", String(item.dataset.filter === "all"));
-    });
-    update();
-    search.focus();
-  }
-  document.getElementById("venture-reset").addEventListener("click", clearAll);
-  document.getElementById("empty-reset").addEventListener("click", clearAll);
-})();
-</script>
+
+      search.addEventListener("input", function () {
+        searchTerm = search.value.trim().toLowerCase();
+        updateResults(true);
+      });
+
+      search.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") clearAll();
+      });
+
+      if (reset) reset.addEventListener("click", clearAll);
+      if (emptyReset) emptyReset.addEventListener("click", clearAll);
+
+      window.addEventListener("popstate", function () {
+        const params = new URLSearchParams(window.location.search);
+        searchTerm = (params.get("q") || "").trim().toLowerCase();
+        search.value = params.get("q") || "";
+        setActiveFilter(params.get("category") || "all");
+        updateResults(false);
+      });
+
+      setActiveFilter(activeCategory);
+      updateResults(false);
+    })();
+  </script>
+</body>
+</html>
