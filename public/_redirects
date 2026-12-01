@@ -1,4 +1,57 @@
-# Canonical root and public routes
-/ai-academy/*  /ai-academy/  200
-/admin/dashboard.html  /admin/dashboard.html  200
-/admin/*  /admin/:splat  200
+
+# =========================================================
+# DMGN — CLOUDFLARE PAGES REDIRECTS
+# Canonical domain: https://www.deenimaiyaki.com.ng
+# =========================================================
+
+# ---------------------------------------------------------
+# 1. AI ACADEMY
+# ---------------------------------------------------------
+
+/ai-academy  /ai-academy/  301
+/ai-academy/  /ai-academy/index.html  200
+/ai-academy/*  /ai-academy/:splat  200
+
+# ---------------------------------------------------------
+# 2. ADMIN DASHBOARD
+# ---------------------------------------------------------
+# Internal rewrites only. These rules do NOT authenticate users.
+
+# Keep only if this file actually exists in public/admin/
+/admin  /admin/dashboard.html  200
+/admin/  /admin/dashboard.html  200
+/admin/dashboard  /admin/dashboard.html  200
+
+# ---------------------------------------------------------
+# 3. CANONICAL PUBLIC ROUTES
+# ---------------------------------------------------------
+
+/work  /work/  301
+/services  /services/  301
+/about  /about/  301
+/insights  /insights/  301
+/contact  /contact/  301
+/ventures  /ventures/  301
+
+# ---------------------------------------------------------
+# 4. LEGACY WORDPRESS ROUTES
+# ---------------------------------------------------------
+
+/wp-login.php  /  301
+/wp-admin/*  /  301
+/wp-json/*  /  301
+/xmlrpc.php  /  301
+
+# ---------------------------------------------------------
+# 5. LEGACY WORDPRESS ARCHIVES
+# ---------------------------------------------------------
+
+/category/*  /insights/  301
+/tag/*  /insights/  301
+/2026/*  /insights/  301
+/feed/  /insights/  301
+/comments/feed/  /insights/  301
+
+# ---------------------------------------------------------
+# END
+# =========================================================
