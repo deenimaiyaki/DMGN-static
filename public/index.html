@@ -1,539 +1,1136 @@
 
-<!-- =====================================================
-     DMGN 2.0 — HOMEPAGE
-     File: src/pages/home.html
-     ===================================================== -->
+<!-- =========================================================
+ DMGN 2.0 — PREMIUM HOMEPAGE
+ File: src/pages/home.html
+ Architecture: Static HTML / Cloudflare Pages
+ ========================================================= -->
 
-<!-- HERO -->
-<section class="hero field">
-  <div class="shell hero__grid">
-    <div>
-      <p class="eyebrow">DEENI MAIYAKI GLOBAL NETWORK</p>
-      <h1>We Create Brands That Move People.</h1>
-      <p class="lede">
-        DMGN is a creative agency helping ambitious brands turn ideas into
-        distinctive identities, digital experiences, content and campaigns
-        that connect. We bring together creativity, technology and innovation
-        to build meaningful experiences.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/contact/">Start a Project</a>
-        <a class="btn btn--ghost" href="/work/">Explore Our Work</a>
-      </div>
-      <ul class="hero__meta">
-        <li>Strategy</li>
-        <li>Branding &amp; Identity</li>
-        <li>Digital</li>
-        <li>Technology</li>
-        <li>Content</li>
-        <li>Campaigns</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<style>
+  .dmgn-home {
+    --dmgn-gold: #d8b65c;
+    --dmgn-border: rgba(255,255,255,.14);
+    --dmgn-surface: rgba(255,255,255,.035);
+  }
 
-<!-- ABOUT DMGN -->
-<section class="section" aria-labelledby="about-heading">
-  <div class="shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">WHO WE ARE</p>
-      <h2 id="about-heading">One Network. Many Possibilities.</h2>
-      <p class="lede">
-        Deeni Maiyaki Global Network is built around creativity,
-        innovation, technology, entrepreneurship and community development.
-        Our goal is to connect ideas with opportunities and help people and
-        organisations move forward.
-      </p>
-    </div>
+  .dmgn-home .section {
+    scroll-margin-top: 90px;
+  }
 
-    <dl class="stat-row" data-reveal>
-      <div class="stat">
-        <dt>Based in</dt>
-        <dd>Minna, Nigeria</dd>
-      </div>
-      <div class="stat">
-        <dt>Working</dt>
-        <dd>Worldwide</dd>
-      </div>
-      <div class="stat">
-        <dt>Founded by</dt>
-        <dd>Zahradeen A. Maiyaki</dd>
-      </div>
-    </dl>
+  .dmgn-home .hero__grid {
+    min-height: 540px;
+    align-items: center;
+  }
 
-    <p class="mt-6">
-      <a class="link-arrow" href="/about/">Discover Our Story →</a>
-    </p>
-  </div>
-</section>
+  .dmgn-home .hero h1 {
+    max-width: 850px;
+    letter-spacing: -.045em;
+    line-height: 1.04;
+  }
 
-<!-- SELECTED WORK -->
-<section class="section" aria-labelledby="work-heading">
-  <div class="shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">SELECTED WORK</p>
-      <h2 id="work-heading">Ideas Brought to Life.</h2>
-      <p class="lede">
-        A selection of our creative work, brand identities,
-        visual communication and projects.
-      </p>
-    </div>
+  .dmgn-home .hero .lede {
+    max-width: 680px;
+  }
 
-    <div class="work-grid">
+  .dmgn-home .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.2rem;
+  }
 
-      <article class="work-card work-card--wide" data-reveal>
-        <div class="work-card__media">
-          <img
-            src="/assets/img/mural-minna-1024.webp"
-            srcset="/assets/img/mural-minna-640.webp 640w,
-                    /assets/img/mural-minna-1024.webp 1024w,
-                    /assets/img/mural-minna-1280.webp 1280w"
-            sizes="(min-width: 48rem) 74rem, 100vw"
-            width="1024"
-            height="576"
-            loading="lazy"
-            decoding="async"
-            alt="Community mural in Minna."
-          >
-        </div>
-        <div class="work-card__body">
-          <ul class="work-card__tags">
-            <li>Community</li>
-            <li>Environmental Graphics</li>
-          </ul>
-          <h3><a class="work-card__link" href="/work/#mural">Community Mural, Minna</a></h3>
-          <p>
-            A hand-painted wall transforming a blank interior into
-            a creative expression of encouragement and community.
-          </p>
-        </div>
-      </article>
+  .dmgn-home .section-head {
+    max-width: 780px;
+  }
 
-      <article class="work-card" data-reveal>
-        <div class="work-card__media">
-          <img
-            src="/assets/img/creative-hub-1024.webp"
-            srcset="/assets/img/creative-hub-640.webp 640w,
-                    /assets/img/creative-hub-1024.webp 1024w"
-            width="1024"
-            height="768"
-            loading="lazy"
-            decoding="async"
-            alt="DMGN Creative Hub identity."
-          >
-        </div>
-        <div class="work-card__body">
-          <ul class="work-card__tags"><li>Brand Identity</li></ul>
-          <h3><a class="work-card__link" href="/work/#creative-hub">DMGN Creative Hub</a></h3>
-          <p>Identity and creative direction for the group's production arm.</p>
-        </div>
-      </article>
+  .dmgn-home .home-intro {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 2rem;
+    align-items: center;
+  }
 
-      <article class="work-card" data-reveal>
-        <div class="work-card__media">
-          <img
-            src="/assets/img/dmgn-connect-1024.webp"
-            srcset="/assets/img/dmgn-connect-640.webp 640w,
-                    /assets/img/dmgn-connect-1024.webp 1024w"
-            width="1024"
-            height="683"
-            loading="lazy"
-            decoding="async"
-            alt="DMGN Connect brand visual."
-          >
-        </div>
-        <div class="work-card__body">
-          <ul class="work-card__tags"><li>Digital Services</li></ul>
-          <h3><a class="work-card__link" href="/work/#connect">DMGN Connect</a></h3>
-          <p>A service brand and visual system for everyday digital payments.</p>
-        </div>
-      </article>
+  .dmgn-home .home-panel {
+    padding: 1.8rem;
+    border: 1px solid var(--dmgn-border);
+    border-radius: 18px;
+    background: var(--dmgn-surface);
+  }
 
-      <article class="work-card" data-reveal>
-        <div class="work-card__media">
-          <img
-            src="/assets/img/dmgn-travel-1024.webp"
-            width="1024"
-            height="819"
-            loading="lazy"
-            decoding="async"
-            alt="DMGN Travel brand identity."
-          >
-        </div>
-        <div class="work-card__body">
-          <ul class="work-card__tags"><li>Identity</li></ul>
-          <h3><a class="work-card__link" href="/work/#travel">DMGN Travel</a></h3>
-          <p>Logo, strapline and travel-category art direction.</p>
-        </div>
-      </article>
+  .dmgn-home .home-panel h3 {
+    margin-top: 0;
+  }
 
-      <article class="work-card" data-reveal>
-        <div class="work-card__media">
-          <img
-            src="/assets/img/reporting-system-1024.webp"
-            width="1024"
-            height="683"
-            loading="lazy"
-            decoding="async"
-            alt="DMGN branded reporting and collateral."
-          >
-        </div>
-        <div class="work-card__body">
-          <ul class="work-card__tags"><li>Collateral</li></ul>
-          <h3><a class="work-card__link" href="/work/#collateral">Reporting &amp; Collateral</a></h3>
-          <p>Print and screen collateral in a unified brand system.</p>
-        </div>
-      </article>
+  .dmgn-home .home-highlight {
+    border-left: 3px solid var(--dmgn-gold);
+    padding-left: 1rem;
+  }
 
-      <article class="work-card" data-reveal>
-        <div class="work-card__media">
-          <img
-            src="/assets/img/growth-strategy-1024.webp"
-            width="1024"
-            height="683"
-            loading="lazy"
-            decoding="async"
-            alt="Growth strategy campaign visual."
-          >
-        </div>
-        <div class="work-card__body">
-          <ul class="work-card__tags"><li>Campaign</li></ul>
-          <h3><a class="work-card__link" href="/work/#strategy">Growth Strategy Campaign</a></h3>
-          <p>Campaign art direction for the consulting practice.</p>
-        </div>
-      </article>
+  .dmgn-home .home-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 1.5rem 0;
+  }
 
-    </div>
+  .dmgn-home .home-filter button {
+    padding: .65rem 1.1rem;
+    border: 1px solid var(--dmgn-border);
+    border-radius: 50px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
 
-    <p class="mt-6">
-      <a class="link-arrow" href="/work/">View All Work →</a>
-    </p>
-  </div>
-</section>
+  .dmgn-home .home-filter button:hover,
+  .dmgn-home .home-filter button[aria-pressed="true"] {
+    background: var(--dmgn-gold);
+    color: #171717;
+    border-color: var(--dmgn-gold);
+  }
 
-<!-- SERVICES -->
-<section class="section" aria-labelledby="services-heading">
-  <div class="shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">WHAT WE DO</p>
-      <h2 id="services-heading">Six Capabilities. One Creative Team.</h2>
-      <p class="lede">
-        We work from strategy and creative direction through
-        to production and digital execution.
-      </p>
-    </div>
+  .dmgn-home .home-filter button:focus-visible,
+  .dmgn-home a:focus-visible,
+  .dmgn-home summary:focus-visible {
+    outline: 3px solid var(--dmgn-gold);
+    outline-offset: 4px;
+  }
 
-    <div class="grid grid--3">
-      <article class="cap" data-reveal>
-        <p class="cap__num">01</p>
-        <h3>Creative Strategy</h3>
-        <ul>
-          <li>Brand strategy</li>
-          <li>Creative direction</li>
-          <li>Campaign strategy</li>
-          <li>Brand positioning</li>
-          <li>Concept development</li>
-        </ul>
-      </article>
+  .dmgn-home .home-project {
+    min-width: 0;
+  }
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">02</p>
-        <h3>Branding &amp; Identity</h3>
-        <ul>
-          <li>Logo design</li>
-          <li>Visual identity</li>
-          <li>Brand systems</li>
-          <li>Brand guidelines</li>
-          <li>Packaging</li>
-        </ul>
-      </article>
+  .dmgn-home .home-project[hidden] {
+    display: none !important;
+  }
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">03</p>
-        <h3>Digital Experiences</h3>
-        <ul>
-          <li>Website design</li>
-          <li>UI/UX design</li>
-          <li>Landing pages</li>
-          <li>Digital experiences</li>
-          <li>Creative development</li>
-        </ul>
-      </article>
+  .dmgn-home .home-filter-status {
+    min-height: 1.5rem;
+    margin-bottom: 1rem;
+  }
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">04</p>
-        <h3>Content &amp; Media</h3>
-        <ul>
-          <li>Social media content</li>
-          <li>Photography</li>
-          <li>Video production</li>
-          <li>Motion graphics</li>
-          <li>Copywriting</li>
-        </ul>
-      </article>
+  .dmgn-home .home-links {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 1rem;
+  }
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">05</p>
-        <h3>Campaigns &amp; Marketing</h3>
-        <ul>
-          <li>Digital campaigns</li>
-          <li>Social media campaigns</li>
-          <li>Advertising creative</li>
-          <li>Product launches</li>
-          <li>Campaign production</li>
-        </ul>
-      </article>
+  .dmgn-home .home-link {
+    display: flex;
+    min-height: 155px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.4rem;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--dmgn-border);
+    border-radius: 16px;
+    background: var(--dmgn-surface);
+    transition: transform .2s ease, border-color .2s ease;
+  }
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">06</p>
-        <h3>Creative Production</h3>
-        <ul>
-          <li>Print</li>
-          <li>Outdoor</li>
-          <li>Events</li>
-          <li>Merchandise</li>
-          <li>Environmental graphics</li>
-        </ul>
-      </article>
-    </div>
+  .dmgn-home .home-link:hover {
+    transform: translateY(-4px);
+    border-color: var(--dmgn-gold);
+  }
 
-    <p class="mt-6">
-      <a class="link-arrow" href="/services/">Explore Our Services →</a>
-    </p>
-  </div>
-</section>
+  .dmgn-home .home-link strong {
+    font-size: 1.15rem;
+  }
 
-<!-- DMGN ECOSYSTEM -->
-<section class="section" aria-labelledby="ecosystem-heading">
-  <div class="shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">THE DMGN ECOSYSTEM</p>
-      <h2 id="ecosystem-heading">More Than a Creative Agency.</h2>
-      <p class="lede">
-        Explore the different areas of our network and the opportunities
-        they are designed to support.
-      </p>
-    </div>
+  .dmgn-home .home-link span {
+    color: var(--dmgn-gold);
+  }
 
-    <div class="grid grid--3">
+  .dmgn-home .home-faq details {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--dmgn-border);
+  }
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">01</p>
-        <h3>DMGN Ventures</h3>
-        <p>
-          Business initiatives, enterprise development and
-          opportunities across the DMGN network.
+  .dmgn-home .home-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .dmgn-home .home-faq details p {
+    max-width: 760px;
+    margin-bottom: 0;
+    padding-top: .75rem;
+  }
+
+  .dmgn-home .home-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1.4rem;
+  }
+
+  .dmgn-home .home-contact a {
+    overflow-wrap: anywhere;
+  }
+
+  .dmgn-home .home-back-top {
+    position: fixed;
+    z-index: 50;
+    right: 18px;
+    bottom: 18px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--dmgn-border);
+    border-radius: 50%;
+    background: #171717;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .2s ease, transform .2s ease,
+      visibility .2s ease;
+  }
+
+  .dmgn-home .home-back-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dmgn-home .home-cta-note {
+    max-width: 700px;
+  }
+
+  .dmgn-home .work-card__media img,
+  .dmgn-home .post-card__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  @media (max-width: 760px) {
+    .dmgn-home .hero__grid {
+      min-height: auto;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .dmgn-home .home-intro {
+      grid-template-columns: 1fr;
+    }
+
+    .dmgn-home .home-links {
+      grid-template-columns: 1fr;
+    }
+
+    .dmgn-home .hero h1 {
+      font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .dmgn-home .home-filter button {
+      padding: .55rem .85rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dmgn-home *,
+    .dmgn-home *::before,
+    .dmgn-home *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<div class="dmgn-home">
+
+  <!-- HERO -->
+  <section class="hero field" aria-labelledby="hero-heading">
+    <div class="shell hero__grid">
+      <div>
+        <p class="eyebrow">DEENI MAIYAKI GLOBAL NETWORK</p>
+
+        <h1 id="hero-heading">
+          We Create Brands That Move People.
+        </h1>
+
+        <p class="lede">
+          DMGN is a creative agency helping ambitious brands turn ideas
+          into distinctive identities, digital experiences, content and
+          campaigns that connect. We bring together creativity,
+          technology and innovation to build meaningful experiences.
         </p>
-        <a class="link-arrow" href="/ventures/">Explore Ventures →</a>
-      </article>
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">02</p>
-        <h3>DMGN AI Academy</h3>
-        <p>
-          Explore our AI Academy and its learning programmes,
-          curriculum and registration information.
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">
+            Start a Project
+          </a>
+
+          <a class="btn btn--ghost" href="/work/">
+            Explore Our Work
+          </a>
+        </div>
+
+        <ul class="hero__meta">
+          <li>Strategy</li>
+          <li>Branding &amp; Identity</li>
+          <li>Digital</li>
+          <li>Technology</li>
+          <li>Content</li>
+          <li>Campaigns</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" aria-labelledby="about-heading">
+    <div class="shell home-intro">
+
+      <div>
+        <p class="eyebrow">WHO WE ARE</p>
+
+        <h2 id="about-heading">
+          One Network. Many Possibilities.
+        </h2>
+
+        <p class="lede">
+          Deeni Maiyaki Global Network is built around creativity,
+          innovation, technology, entrepreneurship and community
+          development. Our goal is to connect ideas with opportunities
+          and help people and organisations move forward.
         </p>
-        <a class="link-arrow" href="/ai-academy/">Explore AI Academy →</a>
-      </article>
 
-      <article class="cap" data-reveal>
-        <p class="cap__num">03</p>
-        <h3>Community &amp; Development</h3>
-        <p>
-          Our interest in community participation, youth development,
-          learning and local opportunity.
-        </p>
-        <a class="link-arrow" href="/about/">Learn About DMGN →</a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section" aria-labelledby="process-heading">
-  <div class="shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">OUR PROCESS</p>
-      <h2 id="process-heading">How the Work Gets Made.</h2>
-      <p class="lede">
-        A collaborative process that keeps the objective clear
-        from the first conversation to delivery.
-      </p>
-    </div>
-
-    <div class="process">
-      <div class="process__step" data-reveal>
-        <p class="process__num">01</p>
-        <h3>Discover</h3>
-        <p>Understand the business, audience, challenge and ambition.</p>
-      </div>
-
-      <div class="process__step" data-reveal>
-        <p class="process__num">02</p>
-        <h3>Define</h3>
-        <p>Develop the strategic and creative direction.</p>
-      </div>
-
-      <div class="process__step" data-reveal>
-        <p class="process__num">03</p>
-        <h3>Create</h3>
-        <p>Turn strategy into identity, content and experiences.</p>
-      </div>
-
-      <div class="process__step" data-reveal>
-        <p class="process__num">04</p>
-        <h3>Launch</h3>
-        <p>Bring the work into the real world.</p>
-      </div>
-
-      <div class="process__step" data-reveal>
-        <p class="process__num">05</p>
-        <h3>Grow</h3>
-        <p>Refine and develop what works.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INSIGHTS -->
-<section class="section" aria-labelledby="insights-heading">
-  <div class="shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">INSIGHTS</p>
-      <h2 id="insights-heading">Thinking, in Public.</h2>
-      <p class="lede">
-        Notes on business, brand and design, technology,
-        marketing and how we work.
-      </p>
-    </div>
-
-    <div class="grid grid--3">
-
-      <article class="post-card" data-reveal>
-        <div class="post-card__media">
-          <img src="/assets/img/insight-opay-640.webp"
-               width="640" height="400"
-               loading="lazy" decoding="async"
-               alt="OPay shutdown rumour article artwork.">
-        </div>
-        <div class="post-card__meta">
-          <span>Business &amp; Strategy</span>
-          <time datetime="2026-08-31">31 Aug 2026</time>
-        </div>
-        <h3><a href="/insights/opay-shutdown-rumour/">OPay Debunks Viral Shutdown Rumour</a></h3>
-        <p>What a fabricated viral post says about misinformation and brand trust.</p>
-      </article>
-
-      <article class="post-card" data-reveal>
-        <div class="post-card__media">
-          <img src="/assets/img/consultation-640.webp"
-               width="640" height="400"
-               loading="lazy" decoding="async"
-               alt="DMGN consultation session.">
-        </div>
-        <div class="post-card__meta">
-          <span>DMGN Insights</span>
-          <time datetime="2026-08-24">24 Aug 2026</time>
-        </div>
-        <h3><a href="/insights/founder-message/">A Message From Our Founder</a></h3>
-        <p>Why DMGN exists — empowerment, innovation and community.</p>
-      </article>
-
-      <article class="post-card" data-reveal>
-        <div class="post-card__media">
-          <img src="/assets/img/mural-minna-640.webp"
-               width="640" height="400"
-               loading="lazy" decoding="async"
-               alt="DMGN community mural in Minna.">
-        </div>
-        <div class="post-card__meta">
-          <span>DMGN Insights</span>
-          <time datetime="2026-08-22">22 Aug 2026</time>
-        </div>
-        <h3><a href="/insights/one-network-one-vision/">One Network. One Vision.</a></h3>
-        <p>The values behind the network, and what we hold ourselves to.</p>
-      </article>
-
-    </div>
-
-    <p class="mt-6">
-      <a class="link-arrow" href="/insights/">Read All Insights →</a>
-    </p>
-  </div>
-</section>
-
-<!-- FREQUENTLY ASKED QUESTIONS -->
-<section class="section home-faq" aria-labelledby="faq-heading">
-  <div class="shell">
-    <div class="section-head">
-      <p class="eyebrow">QUESTIONS</p>
-      <h2 id="faq-heading">How Can We Work Together?</h2>
-    </div>
-
-    <details>
-      <summary>What does DMGN do?</summary>
-      <p>
-        DMGN provides creative strategy, branding, digital experiences,
-        content, marketing campaigns and creative production.
-      </p>
-    </details>
-
-    <details>
-      <summary>Where is DMGN based?</summary>
-      <p>
-        DMGN is based at ZB 76 Aliyu Maiyaki Street,
-        Fadukpe, Minna, Niger State, Nigeria.
-      </p>
-    </details>
-
-    <details>
-      <summary>Can I request a project or service?</summary>
-      <p>
-        Yes. Visit our contact page to send your enquiry
-        or contact our team directly.
-      </p>
-    </details>
-
-    <details>
-      <summary>How can I learn about the AI Academy?</summary>
-      <p>
-        Visit the DMGN AI Academy page for available programme
-        and registration information.
-      </p>
-    </details>
-  </div>
-</section>
-
-<!-- CONTACT CTA -->
-<section class="cta-band field">
-  <div class="shell">
-    <div class="cta-band__inner glass" data-reveal>
-      <p class="eyebrow">LET'S BUILD SOMETHING</p>
-      <h2>Got Something Worth Making?</h2>
-      <p class="lede">
-        Tell us about your brand, your idea or the challenge
-        you want to solve. Let's start a conversation.
-      </p>
-
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/contact/">Contact DMGN</a>
-        <a class="btn btn--ghost"
-           href="mailto:contactdmgn@gmail.com">
-          Send an Email
+        <a class="link-arrow" href="/about/">
+          Discover Our Story →
         </a>
       </div>
 
-      <div class="home-contact mt-6">
-        <a href="tel:+2349067628213">+234 906 762 8213</a>
-        <a href="mailto:contactdmgn@gmail.com">contactdmgn@gmail.com</a>
-        <a href="https://wa.me/message/H3LS7DGKO65VM1"
-           target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://discord.gg/EV6gJRPthb"
-           target="_blank" rel="noopener noreferrer">Discord</a>
+      <div class="home-panel">
+        <p class="eyebrow">OUR FOUNDATION</p>
+
+        <h3>Creativity. Innovation. Opportunity.</h3>
+
+        <p>
+          We are based in Minna, Niger State, Nigeria, and work with
+          the ambition to connect ideas, people and opportunities.
+        </p>
+
+        <p class="home-highlight">
+          Founded by Zahradeen A. Maiyaki.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="section" aria-labelledby="work-heading">
+    <div class="shell">
+
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">SELECTED WORK</p>
+
+        <h2 id="work-heading">
+          Ideas Brought to Life.
+        </h2>
+
+        <p class="lede">
+          A selection of our creative work, brand identities,
+          visual communication and projects.
+        </p>
+      </div>
+
+      <!-- Interactive project filters -->
+      <div class="home-filter"
+           role="group"
+           aria-label="Filter portfolio projects">
+
+        <button type="button"
+                data-home-filter="all"
+                aria-pressed="true">
+          All Projects
+        </button>
+
+        <button type="button"
+                data-home-filter="community"
+                aria-pressed="false">
+          Community
+        </button>
+
+        <button type="button"
+                data-home-filter="identity"
+                aria-pressed="false">
+          Identity
+        </button>
+
+        <button type="button"
+                data-home-filter="digital"
+                aria-pressed="false">
+          Digital
+        </button>
+
+        <button type="button"
+                data-home-filter="campaign"
+                aria-pressed="false">
+          Campaigns
+        </button>
+      </div>
+
+      <p class="home-filter-status"
+         id="home-filter-status"
+         aria-live="polite">
+        Showing all projects.
+      </p>
+
+      <div class="work-grid" id="home-projects">
+
+        <article class="work-card work-card--wide home-project"
+                 data-home-category="community"
+                 data-reveal>
+
+          <div class="work-card__media">
+            <img
+              src="/assets/img/mural-minna-1024.webp"
+              srcset="/assets/img/mural-minna-640.webp 640w,
+                      /assets/img/mural-minna-1024.webp 1024w,
+                      /assets/img/mural-minna-1280.webp 1280w"
+              sizes="(min-width: 48rem) 74rem, 100vw"
+              width="1024"
+              height="576"
+              loading="lazy"
+              decoding="async"
+              alt="Community mural in Minna."
+            >
+          </div>
+
+          <div class="work-card__body">
+            <ul class="work-card__tags">
+              <li>Community</li>
+              <li>Environmental Graphics</li>
+            </ul>
+
+            <h3>
+              <a class="work-card__link"
+                 href="/work/#mural">
+                Community Mural, Minna
+              </a>
+            </h3>
+
+            <p>
+              A hand-painted wall transforming a blank interior into
+              a creative expression of encouragement and community.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card home-project"
+                 data-home-category="identity"
+                 data-reveal>
+
+          <div class="work-card__media">
+            <img
+              src="/assets/img/creative-hub-1024.webp"
+              srcset="/assets/img/creative-hub-640.webp 640w,
+                      /assets/img/creative-hub-1024.webp 1024w"
+              sizes="(min-width: 48rem) 37rem, 100vw"
+              width="1024"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              alt="DMGN Creative Hub identity."
+            >
+          </div>
+
+          <div class="work-card__body">
+            <ul class="work-card__tags">
+              <li>Brand Identity</li>
+            </ul>
+
+            <h3>
+              <a class="work-card__link"
+                 href="/work/#creative-hub">
+                DMGN Creative Hub
+              </a>
+            </h3>
+
+            <p>
+              Identity and creative direction for the group's
+              production arm.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card home-project"
+                 data-home-category="digital"
+                 data-reveal>
+
+          <div class="work-card__media">
+            <img
+              src="/assets/img/dmgn-connect-1024.webp"
+              srcset="/assets/img/dmgn-connect-640.webp 640w,
+                      /assets/img/dmgn-connect-1024.webp 1024w"
+              sizes="(min-width: 48rem) 37rem, 100vw"
+              width="1024"
+              height="683"
+              loading="lazy"
+              decoding="async"
+              alt="DMGN Connect brand visual."
+            >
+          </div>
+
+          <div class="work-card__body">
+            <ul class="work-card__tags">
+              <li>Digital Services</li>
+            </ul>
+
+            <h3>
+              <a class="work-card__link"
+                 href="/work/#connect">
+                DMGN Connect
+              </a>
+            </h3>
+
+            <p>
+              A service brand and visual system for everyday
+              digital payments.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card home-project"
+                 data-home-category="identity"
+                 data-reveal>
+
+          <div class="work-card__media">
+            <img
+              src="/assets/img/dmgn-travel-1024.webp"
+              srcset="/assets/img/dmgn-travel-640.webp 640w,
+                      /assets/img/dmgn-travel-1024.webp 1024w"
+              sizes="(min-width: 48rem) 25rem, 100vw"
+              width="1024"
+              height="819"
+              loading="lazy"
+              decoding="async"
+              alt="DMGN Travel brand identity."
+            >
+          </div>
+
+          <div class="work-card__body">
+            <ul class="work-card__tags">
+              <li>Identity</li>
+            </ul>
+
+            <h3>
+              <a class="work-card__link"
+                 href="/work/#travel">
+                DMGN Travel
+              </a>
+            </h3>
+
+            <p>
+              Logo, strapline and travel-category art direction.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card home-project"
+                 data-home-category="identity"
+                 data-reveal>
+
+          <div class="work-card__media">
+            <img
+              src="/assets/img/reporting-system-1024.webp"
+              srcset="/assets/img/reporting-system-640.webp 640w,
+                      /assets/img/reporting-system-1024.webp 1024w"
+              sizes="(min-width: 48rem) 25rem, 100vw"
+              width="1024"
+              height="683"
+              loading="lazy"
+              decoding="async"
+              alt="DMGN branded reporting and collateral."
+            >
+          </div>
+
+          <div class="work-card__body">
+            <ul class="work-card__tags">
+              <li>Collateral</li>
+            </ul>
+
+            <h3>
+              <a class="work-card__link"
+                 href="/work/#collateral">
+                Reporting &amp; Collateral
+              </a>
+            </h3>
+
+            <p>
+              Print and screen collateral in a unified brand system.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card home-project"
+                 data-home-category="campaign"
+                 data-reveal>
+
+          <div class="work-card__media">
+            <img
+              src="/assets/img/growth-strategy-1024.webp"
+              srcset="/assets/img/growth-strategy-640.webp 640w,
+                      /assets/img/growth-strategy-1024.webp 1024w"
+              sizes="(min-width: 48rem) 25rem, 100vw"
+              width="1024"
+              height="683"
+              loading="lazy"
+              decoding="async"
+              alt="Growth strategy campaign visual."
+            >
+          </div>
+
+          <div class="work-card__body">
+            <ul class="work-card__tags">
+              <li>Campaign</li>
+            </ul>
+
+            <h3>
+              <a class="work-card__link"
+                 href="/work/#strategy">
+                Growth Strategy Campaign
+              </a>
+            </h3>
+
+            <p>
+              Campaign art direction for the consulting practice.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="mt-6">
+        <a class="link-arrow" href="/work/">
+          View All Work →
+        </a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" aria-labelledby="services-heading">
+    <div class="shell">
+
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">WHAT WE DO</p>
+
+        <h2 id="services-heading">
+          Six Capabilities. One Creative Team.
+        </h2>
+
+        <p class="lede">
+          We work from strategy and creative direction through
+          to production and digital execution.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+
+        <article class="cap" data-reveal>
+          <p class="cap__num">01</p>
+          <h3>Creative Strategy</h3>
+          <ul>
+            <li>Brand strategy</li>
+            <li>Creative direction</li>
+            <li>Campaign strategy</li>
+            <li>Brand positioning</li>
+            <li>Concept development</li>
+          </ul>
+        </article>
+
+        <article class="cap" data-reveal>
+          <p class="cap__num">02</p>
+          <h3>Branding &amp; Identity</h3>
+          <ul>
+            <li>Logo design</li>
+            <li>Visual identity</li>
+            <li>Brand systems</li>
+            <li>Brand guidelines</li>
+            <li>Packaging</li>
+          </ul>
+        </article>
+
+        <article class="cap" data-reveal>
+          <p class="cap__num">03</p>
+          <h3>Digital Experiences</h3>
+          <ul>
+            <li>Website design</li>
+            <li>UI/UX design</li>
+            <li>Landing pages</li>
+            <li>Digital experiences</li>
+            <li>Creative development</li>
+          </ul>
+        </article>
+
+        <article class="cap" data-reveal>
+          <p class="cap__num">04</p>
+          <h3>Content &amp; Media</h3>
+          <ul>
+            <li>Social media content</li>
+            <li>Photography</li>
+            <li>Video production</li>
+            <li>Motion graphics</li>
+            <li>Copywriting</li>
+          </ul>
+        </article>
+
+        <article class="cap" data-reveal>
+          <p class="cap__num">05</p>
+          <h3>Campaigns &amp; Marketing</h3>
+          <ul>
+            <li>Digital campaigns</li>
+            <li>Social media campaigns</li>
+            <li>Advertising creative</li>
+            <li>Product launches</li>
+            <li>Campaign production</li>
+          </ul>
+        </article>
+
+        <article class="cap" data-reveal>
+          <p class="cap__num">06</p>
+          <h3>Creative Production</h3>
+          <ul>
+            <li>Print</li>
+            <li>Outdoor</li>
+            <li>Events</li>
+            <li>Merchandise</li>
+            <li>Environmental graphics</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <p class="mt-6">
+        <a class="link-arrow" href="/services/">
+          Explore Our Services →
+        </a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- DMGN ECOSYSTEM -->
+  <section class="section" aria-labelledby="ecosystem-heading">
+    <div class="shell">
+
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">THE DMGN ECOSYSTEM</p>
+
+        <h2 id="ecosystem-heading">
+          More Than a Creative Agency.
+        </h2>
+
+        <p class="lede">
+          Explore the different areas of our network and
+          the opportunities they are designed to support.
+        </p>
+      </div>
+
+      <div class="home-links">
+
+        <a class="home-link" href="/ventures/">
+          <strong>DMGN Ventures</strong>
+          <span>Explore Ventures →</span>
+        </a>
+
+        <a class="home-link" href="/ai-academy/">
+          <strong>DMGN AI Academy</strong>
+          <span>Explore AI Academy →</span>
+        </a>
+
+        <a class="home-link" href="/about/">
+          <strong>Community &amp; Development</strong>
+          <span>Discover DMGN →</span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" aria-labelledby="process-heading">
+    <div class="shell">
+
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">OUR PROCESS</p>
+
+        <h2 id="process-heading">
+          How the Work Gets Made.
+        </h2>
+
+        <p class="lede">
+          A collaborative process that keeps the objective clear
+          from the first conversation to delivery.
+        </p>
+      </div>
+
+      <div class="process">
+
+        <div class="process__step" data-reveal>
+          <p class="process__num">01</p>
+          <h3>Discover</h3>
+          <p>Understand the business, audience, challenge and ambition.</p>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <p class="process__num">02</p>
+          <h3>Define</h3>
+          <p>Develop the strategic and creative direction.</p>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <p class="process__num">03</p>
+          <h3>Create</h3>
+          <p>Turn strategy into identity, content and experiences.</p>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <p class="process__num">04</p>
+          <h3>Launch</h3>
+          <p>Bring the work into the real world.</p>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <p class="process__num">05</p>
+          <h3>Grow</h3>
+          <p>Refine and develop what works.</p>
+        </div>
+
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section" aria-labelledby="insights-heading">
+    <div class="shell">
+
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">INSIGHTS</p>
+
+        <h2 id="insights-heading">
+          Thinking, in Public.
+        </h2>
+
+        <p class="lede">
+          Notes on business, brand and design, technology,
+          marketing and how we work.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+
+        <article class="post-card" data-reveal>
+          <div class="post-card__media">
+            <img
+              src="/assets/img/insight-opay-640.webp"
+              srcset="/assets/img/insight-opay-640.webp 640w,
+                      /assets/img/insight-opay-1024.webp 1024w"
+              sizes="(min-width: 62rem) 24rem, 100vw"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              alt="OPay shutdown rumour article artwork."
+            >
+          </div>
+
+          <div class="post-card__meta">
+            <span>Business &amp; Strategy</span>
+            <time datetime="2026-08-31">31 Aug 2026</time>
+          </div>
+
+          <h3>
+            <a href="/insights/opay-shutdown-rumour/">
+              OPay Debunks Viral Shutdown Rumour
+            </a>
+          </h3>
+
+          <p>
+            What a fabricated viral post says about misinformation
+            and brand trust.
+          </p>
+        </article>
+
+        <article class="post-card" data-reveal>
+          <div class="post-card__media">
+            <img
+              src="/assets/img/consultation-640.webp"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              alt="DMGN consultation session."
+            >
+          </div>
+
+          <div class="post-card__meta">
+            <span>DMGN Insights</span>
+            <time datetime="2026-08-24">24 Aug 2026</time>
+          </div>
+
+          <h3>
+            <a href="/insights/founder-message/">
+              A Message From Our Founder
+            </a>
+          </h3>
+
+          <p>
+            Why DMGN exists — empowerment, innovation and community.
+          </p>
+        </article>
+
+        <article class="post-card" data-reveal>
+          <div class="post-card__media">
+            <img
+              src="/assets/img/mural-minna-640.webp"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              alt="DMGN community mural in Minna."
+            >
+          </div>
+
+          <div class="post-card__meta">
+            <span>DMGN Insights</span>
+            <time datetime="2026-08-22">22 Aug 2026</time>
+          </div>
+
+          <h3>
+            <a href="/insights/one-network-one-vision/">
+              One Network. One Vision.
+            </a>
+          </h3>
+
+          <p>
+            The values behind the network, and what we hold ourselves to.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="mt-6">
+        <a class="link-arrow" href="/insights/">
+          Read All Insights →
+        </a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section home-faq" aria-labelledby="faq-heading">
+    <div class="shell">
+
+      <div class="section-head">
+        <p class="eyebrow">QUESTIONS</p>
+        <h2 id="faq-heading">How Can We Work Together?</h2>
+      </div>
+
+      <details>
+        <summary>What does DMGN do?</summary>
+        <p>
+          DMGN provides creative strategy, branding, digital experiences,
+          content, marketing campaigns and creative production.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where is DMGN based?</summary>
+        <p>
+          DMGN is based at ZB 76 Aliyu Maiyaki Street,
+          Fadukpe, Minna, Niger State, Nigeria.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I request a project or service?</summary>
+        <p>
+          Yes. Visit our contact page to send your enquiry
+          or contact our team directly.
+        </p>
+      </details>
+
+      <details>
+        <summary>How can I learn about the AI Academy?</summary>
+        <p>
+          Visit the DMGN AI Academy page for available programme
+          and registration information.
+        </p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="cta-band field" aria-labelledby="contact-heading">
+    <div class="shell">
+      <div class="cta-band__inner glass" data-reveal>
+
+        <p class="eyebrow">LET'S BUILD SOMETHING</p>
+
+        <h2 id="contact-heading">
+          Got Something Worth Making?
+        </h2>
+
+        <p class="lede home-cta-note">
+          Tell us about your brand, your idea or the challenge
+          you want to solve. Let's start a conversation.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">
+            Contact DMGN
+          </a>
+
+          <a class="btn btn--ghost"
+             href="mailto:contactdmgn@gmail.com">
+            Send an Email
+          </a>
+        </div>
+
+        <div class="home-contact mt-6">
+          <a href="tel:+2349067628213">
+            +234 906 762 8213
+          </a>
+
+          <a href="mailto:contactdmgn@gmail.com">
+            contactdmgn@gmail.com
+          </a>
+
+          <a href="https://wa.me/message/H3LS7DGKO65VM1"
+             target="_blank"
+             rel="noopener noreferrer">
+            WhatsApp
+          </a>
+
+          <a href="https://discord.gg/EV6gJRPthb"
+             target="_blank"
+             rel="noopener noreferrer">
+            Discord
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK TO TOP -->
+  <button class="home-back-top"
+          type="button"
+          aria-label="Back to top"
+          title="Back to top">
+    ↑
+  </button>
+
 </div>
+
+<!-- HOMEPAGE INTERACTIONS -->
+<script>
+(function () {
+  "use strict";
+
+  function initialiseDMGNHome() {
+    const root = document.querySelector(".dmgn-home");
+
+    if (!root || root.dataset.initialised === "true") {
+      return;
+    }
+
+    root.dataset.initialised = "true";
+
+    // Portfolio filters
+    const filterButtons = root.querySelectorAll("[data-home-filter]");
+    const projects = root.querySelectorAll("[data-home-category]");
+    const status = root.querySelector("#home-filter-status");
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const selected = button.dataset.homeFilter;
+        let visibleCount = 0;
+
+        filterButtons.forEach(function (item) {
+          item.setAttribute(
+            "aria-pressed",
+            String(item === button)
+          );
+        });
+
+        projects.forEach(function (project) {
+          const matches =
+            selected === "all" ||
+            project.dataset.homeCategory === selected;
+
+          project.hidden = !matches;
+
+          if (matches) {
+            visibleCount++;
+          }
+        });
+
+        if (status) {
+          status.textContent =
+            selected === "all"
+              ? "Showing all " + visibleCount + " projects."
+              : "Showing " + visibleCount + " " +
+                selected + " projects.";
+        }
+      });
+    });
+
+    // Back-to-top control
+    const backTop = root.querySelector(".home-back-top");
+
+    if (backTop) {
+      let ticking = false;
+
+      function updateBackTop() {
+        backTop.classList.toggle(
+          "is-visible",
+          window.scrollY > 500
+        );
+
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateBackTop);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      backTop.addEventListener("click", function () {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "auto" : "smooth"
+        });
+      });
+
+      updateBackTop();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiseDMGNHome,
+      { once: true }
+    );
+  } else {
+    initialiseDMGNHome();
+  }
+})();
+</script>
