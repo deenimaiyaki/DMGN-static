@@ -1,0 +1,40 @@
+/* DMGN account and portal preview. Kept separate from the agency design system. */
+.portal-page{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 85% 0,rgba(86,170,255,.1),transparent 34rem),radial-gradient(ellipse at 5% 25%,rgba(255,53,71,.09),transparent 28rem),var(--ink,#09090b);color:var(--fg,#f7f7f8)}
+.portal-header,.portal-footer{width:min(100% - 2.5rem,78rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.portal-header{min-height:5.25rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.portal-header nav{display:flex;align-items:center;gap:clamp(.8rem,3vw,2rem)}
+.portal-header nav a,.portal-footer a{color:var(--fg-muted,#b7b7bf);text-decoration:none}
+.portal-header nav a:hover,.portal-footer a:hover{color:#fff}
+.portal-brand{display:flex;align-items:center;gap:.75rem;color:inherit;text-decoration:none}
+.portal-brand>span:last-child{display:grid;gap:.1rem}.portal-brand small{color:var(--fg-muted,#b7b7bf);font-size:.72rem}
+.portal-mark{width:2.6rem;aspect-ratio:1;display:grid;place-items:center;border-radius:.85rem;background:linear-gradient(135deg,#ff3547,#56aaff);font-weight:800}
+.portal-main{width:min(100% - 2.5rem,72rem);margin:clamp(3rem,8vw,6.5rem) auto;flex:1}
+.portal-auth{max-width:37rem;margin-inline:auto}
+.portal-card{padding:clamp(1.35rem,4vw,2.25rem);border:1px solid rgba(255,255,255,.12);border-radius:1.35rem;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.portal-eyebrow{margin:0 0 .75rem;color:#8bc5ff;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.portal-card h1,.portal-intro h1{margin:.1rem 0 1rem;font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;letter-spacing:-.055em}
+.portal-card h2{margin:.65rem 0;font-size:1.35rem;letter-spacing:-.025em}
+.portal-lede{max-width:58ch;color:var(--fg-muted,#b7b7bf);line-height:1.7}
+.portal-notice{display:grid;gap:.35rem;margin:1.4rem 0;padding:1rem 1.15rem;border:1px solid rgba(228,193,91,.34);border-radius:.9rem;background:rgba(228,193,91,.08);color:#f5e8bd;line-height:1.55}
+.portal-notice strong{color:#fff}
+.portal-form{display:grid;gap:.7rem;margin-top:1.5rem}
+.portal-form label{margin-top:.35rem;font-size:.9rem;font-weight:650}
+.portal-form input{width:100%;min-height:3.2rem;padding:.8rem 1rem;border:1px solid rgba(255,255,255,.16);border-radius:.75rem;background:rgba(0,0,0,.22);color:inherit;font:inherit}
+.portal-form input:focus-visible{outline:3px solid #56aaff;outline-offset:2px}
+.portal-form input:disabled{opacity:.68;cursor:not-allowed}
+.portal-form .btn{width:100%;margin-top:.6rem}
+.portal-status{min-height:1.4em;color:var(--fg-muted,#b7b7bf);font-size:.88rem;line-height:1.5}
+.portal-switch{margin-top:1.5rem;color:var(--fg-muted,#b7b7bf);line-height:1.65}
+.portal-switch a,.portal-back,.portal-link{color:#a8d4ff;text-underline-offset:.2em}
+.portal-back{display:inline-block;margin-top:.7rem}
+.portal-intro{margin-bottom:2rem}
+.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.portal-grid .portal-card{min-height:15rem;display:flex;flex-direction:column;align-items:flex-start}
+.portal-grid .portal-card p{color:var(--fg-muted,#b7b7bf);line-height:1.65}
+.portal-icon{width:2.7rem;height:2.7rem;display:grid;place-items:center;border-radius:.85rem;background:rgba(86,170,255,.12);color:#a8d4ff;font-weight:750}
+.portal-link{margin-top:auto;font-weight:650}
+.portal-link span{padding-left:.2rem}
+.portal-footer{padding:1.4rem 0 2rem;border-top:1px solid rgba(255,255,255,.1);color:var(--fg-muted,#b7b7bf);font-size:.85rem}
+@media(max-width:760px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.portal-header,.portal-footer{width:calc(100% - 2rem)}.portal-header nav{gap:.75rem;font-size:.88rem}.portal-main{width:calc(100% - 2rem);margin-block:2rem 3rem}.portal-grid{grid-template-columns:1fr}.portal-grid .portal-card{min-height:unset}.portal-footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.portal-page *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
