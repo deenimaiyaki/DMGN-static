@@ -1,210 +1,661 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-NG">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start a Project — Project enquiry | DMGN Creative Agency</title>
-<meta name="description" content="Tell us about your brand, your challenge and your timeline. We reply to every project enquiry within two working days.">
-<link rel="canonical" href="https://www.deenimaiyaki.name.ng/contact/">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DMGN — Deeni Maiyaki Global Network">
-<meta property="og:locale" content="en_NG">
-<meta property="og:title" content="Start a Project — Project enquiry | DMGN Creative Agency">
-<meta property="og:description" content="Tell us about your brand, your challenge and your timeline. We reply to every project enquiry within two working days.">
-<meta property="og:url" content="https://www.deenimaiyaki.name.ng/contact/">
-<meta property="og:image" content="https://www.deenimaiyaki.name.ng/assets/img/og-dmgn.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DMGN Creative Hub key visual — video, photography, graphic design, sound and branding.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Start a Project — Project enquiry | DMGN Creative Agency">
-<meta name="twitter:description" content="Tell us about your brand, your challenge and your timeline. We reply to every project enquiry within two working days.">
-<meta name="twitter:image" content="https://www.deenimaiyaki.name.ng/assets/img/og-dmgn.jpg">
+  <title>DMGN | Registration & Engagement Centre</title>
+  <meta name="description" content="Start a project, register for the DMGN AI Academy, apply for youth membership, propose a partnership or participate in DMGN initiatives.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="canonical" href="https://www.deenimaiyaki.com.ng/contact/">
 
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0a0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DMGN — Deeni Maiyaki Global Network">
+  <meta property="og:title" content="DMGN Registration & Engagement Centre">
+  <meta property="og:description" content="Connect, create and participate with DMGN.">
+  <meta property="og:url" content="https://www.deenimaiyaki.com.ng/contact/">
+  <meta property="og:image" content="https://www.deenimaiyaki.com.ng/assets/img/og-dmgn.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" href="/assets/fonts/syne-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css">
-<link rel="alternate" type="application/rss+xml" title="DMGN Insights" href="/insights/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.deenimaiyaki.name.ng/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.deenimaiyaki.name.ng/contact/"}]},{"@type":"ContactPage","url":"https://www.deenimaiyaki.name.ng/contact/","name":"Start a Project","about":{"@id":"https://www.deenimaiyaki.name.ng/#organization"}}]}</script>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/syne-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ContactPage",
+    "name":"DMGN Registration and Engagement Centre",
+    "url":"https://www.deenimaiyaki.com.ng/contact/",
+    "about":{
+      "@type":"Organization",
+      "name":"Deeni Maiyaki Global Network",
+      "url":"https://www.deenimaiyaki.com.ng/",
+      "email":"contactdmgn@gmail.com",
+      "telephone":"+2349067628213"
+    }
+  }
+  </script>
+
+  <style>
+    .registration-picker {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+      margin:30px 0;
+    }
+    .registration-choice {
+      display:flex;
+      flex-direction:column;
+      gap:9px;
+      text-align:left;
+      padding:20px;
+      min-height:145px;
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:14px;
+      background:rgba(255,255,255,.025);
+      color:inherit;
+      cursor:pointer;
+      transition:border-color .2s,background .2s,transform .2s;
+    }
+    .registration-choice:hover,
+    .registration-choice.is-active {
+      border-color:#ff3547;
+      background:rgba(255,53,71,.08);
+      transform:translateY(-2px);
+    }
+    .registration-choice strong {font-size:1rem}
+    .registration-choice span:last-child {font-size:.85rem;opacity:.7}
+    .registration-icon {font-size:1.5rem;color:#ff3547}
+    .registration-panel {
+      padding:clamp(18px,4vw,36px);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+    }
+    .form-progress {
+      height:5px;
+      background:rgba(255,255,255,.12);
+      border-radius:10px;
+      overflow:hidden;
+      margin:22px 0 9px;
+    }
+    .form-progress span {
+      display:block;
+      height:100%;
+      width:50%;
+      background:#ff3547;
+      transition:width .25s;
+    }
+    .form-step[hidden],
+    [data-fields-for][hidden],
+    [hidden] {display:none!important}
+    .form-error {color:#ff6877;font-size:.85rem;margin-top:5px}
+    .form-status {margin:12px 0}
+    .form-status:empty {display:none}
+    .form-status.error {color:#ff6877}
+    .form-status.success {color:#65d99a}
+    .registration-choice:focus-visible,
+    .registration-panel button:focus-visible,
+    .registration-panel input:focus-visible,
+    .registration-panel select:focus-visible,
+    .registration-panel textarea:focus-visible {
+      outline:3px solid #56aaff;
+      outline-offset:3px;
+    }
+    .form-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:25px;
+    }
+    .consent-row {
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      line-height:1.6;
+    }
+    .consent-row input {margin-top:5px;accent-color:#ff3547}
+    .registration-note {font-size:.85rem;opacity:.75;margin-top:16px}
+    @media(max-width:760px) {
+      .registration-picker {grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:480px) {
+      .registration-picker {grid-template-columns:1fr}
+      .registration-choice {min-height:unset}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="nav">
   <div class="shell nav__inner">
-    <a class="brand" href="/">
-      <img src="/assets/img/dmgn-logo-256.webp" width="34" height="34" alt="" loading="eager" decoding="async">
+    <a class="brand" href="/" aria-label="DMGN Home">
+      <img src="/assets/img/dmgn-logo-256.webp" width="34" height="34" alt="">
       <span>
         <span class="brand__name">DMGN</span>
         <span class="brand__role">Creative Agency</span>
       </span>
     </a>
 
-    <nav class="nav__links" aria-label="Primary">
-      <ul><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><a href="/services/">Services</a></li><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/" aria-current="page">Contact</a></li></ul>
+    <nav class="nav__links" aria-label="Primary navigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/contact/" aria-current="page">Contact</a></li>
+      </ul>
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/contact/">Start a Project</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      <a class="btn btn--primary btn--sm" href="#registration">Get started</a>
+      <button class="nav__toggle" type="button"
+        aria-expanded="false" aria-controls="nav-panel"
+        aria-label="Open navigation">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19"/>
+        </svg>
       </button>
     </div>
   </div>
 
   <div class="nav__panel" id="nav-panel" hidden>
-    <nav aria-label="Mobile">
-      <ul><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><a href="/services/">Services</a></li><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/" aria-current="page">Contact</a></li></ul>
+    <nav aria-label="Mobile navigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
     </nav>
-    <a class="btn btn--primary" href="/contact/">Start a Project</a>
+    <a class="btn btn--primary" href="#registration">Get started</a>
   </div>
 </header>
 
 <main id="main">
-<section class="masthead field">
-  <div class="shell">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol>
-    </nav>
-    <p class="eyebrow">Project enquiry</p>
-    <h1>Start a Project.</h1>
-    <p class="lede">
-      Tell us about the brand, the challenge and the timeline. The more you can share, the more
-      useful our first reply will be. We respond within two working days.
-    </p>
-  </div>
-</section>
 
-<section class="section" aria-label="Project enquiry">
-  <div class="shell">
-    <div class="grid grid--2 items-start">
-
-      <form class="form" id="enquiry-form" action="mailto:contactdmgn@gmail.com"
-            method="post" enctype="text/plain" novalidate>
-        <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
-
-        <div class="form__grid form__grid--2">
-          <div class="field-group">
-            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
-            <input class="control" id="name" name="name" type="text" autocomplete="name" required>
-            <p class="field-error" id="name-error"></p>
-          </div>
-          <div class="field-group">
-            <label for="company">Company or organisation</label>
-            <input class="control" id="company" name="company" type="text" autocomplete="organization">
-            <p class="field-error" id="company-error"></p>
-          </div>
-        </div>
-
-        <div class="form__grid form__grid--2">
-          <div class="field-group">
-            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input class="control" id="email" name="email" type="email" autocomplete="email" required>
-            <p class="field-error" id="email-error"></p>
-          </div>
-          <div class="field-group">
-            <label for="phone">Phone</label>
-            <input class="control" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
-            <p class="field-error" id="phone-error"></p>
-          </div>
-        </div>
-
-        <div class="form__grid form__grid--2">
-          <div class="field-group">
-            <label for="projectType">Project type <span class="req" aria-hidden="true">*</span></label>
-            <select class="control" id="projectType" name="projectType" required>
-              <option value="">Select one</option>
-              <option>Brand Identity</option>
-              <option>Website / Digital</option>
-              <option>Campaign</option>
-              <option>Content</option>
-              <option>Marketing</option>
-              <option>Creative Production</option>
-              <option>Other</option>
-            </select>
-            <p class="field-error" id="projectType-error"></p>
-          </div>
-          <div class="field-group">
-            <label for="budget">Budget range</label>
-            <select class="control" id="budget" name="budget">
-              <option value="">Prefer not to say</option>
-              <option>Under ₦500,000</option>
-              <option>₦500,000 – ₦2,000,000</option>
-              <option>₦2,000,000 – ₦5,000,000</option>
-              <option>Over ₦5,000,000</option>
-              <option>Not yet defined</option>
-            </select>
-            <p class="hint">Indicative only. It helps us scope the right approach.</p>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label for="description">Project description <span class="req" aria-hidden="true">*</span></label>
-          <textarea class="control" id="description" name="description" rows="6" minlength="20" required
-                    aria-describedby="description-hint"></textarea>
-          <p class="hint" id="description-hint">What are you making, who is it for, and what needs to change?</p>
-          <p class="field-error" id="description-error"></p>
-        </div>
-
-        <div class="form__grid form__grid--2">
-          <div class="field-group">
-            <label for="timeline">Timeline</label>
-            <select class="control" id="timeline" name="timeline">
-              <option value="">Select one</option>
-              <option>As soon as possible</option>
-              <option>Within 1 month</option>
-              <option>1 – 3 months</option>
-              <option>3 – 6 months</option>
-              <option>Exploring options</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="referral">How did you hear about us?</label>
-            <input class="control" id="referral" name="referral" type="text">
-          </div>
-        </div>
-
-        <div>
-          <button class="btn btn--primary" type="submit">Start a Project</button>
-          <p class="hint mt-3">
-            Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.
-            Submitting opens your email app with the brief filled in, ready to send. If nothing
-            opens, email <a href="mailto:contactdmgn@gmail.com">contactdmgn@gmail.com</a> directly.
-          </p>
-        </div>
-      </form>
-
-      <aside class="stack-lg" data-reveal>
-        <div class="cap">
-          <h2 class="h-md">Talk to us directly</h2>
-          <address class="contact-list">
-            <a href="mailto:contactdmgn@gmail.com">contactdmgn@gmail.com</a>
-            <a href="tel:+2349067628213">+234 906 762 8213</a>
-            <a href="https://wa.me/message/H3LS7DGKO65VM1" rel="noopener" target="_blank">Message us on WhatsApp</a>
-            <span>ZB 76 Aliyu Maiyaki Street, Fadukpe<br>Minna, Niger State, Nigeria</span>
-          </address>
-        </div>
-
-        <div class="cap">
-          <h2 class="h-md">What happens next</h2>
-          <ul>
-            <li>We read your brief and reply within two working days.</li>
-            <li>If it's a fit, we set up a call to understand the ambition.</li>
-            <li>You get a written proposal with scope, approach and cost.</li>
-          </ul>
-        </div>
-      </aside>
-
+  <section class="masthead field">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Registration Centre</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">DMGN connection centre</p>
+      <h1>Connect. Create. Participate.</h1>
+      <p class="lede">
+        Whether you are building a brand, learning artificial intelligence,
+        joining a youth initiative or exploring a partnership, choose
+        the pathway that best describes what you need.
+      </p>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="section" id="registration">
+    <div class="shell">
+
+      <p class="eyebrow">Choose your pathway</p>
+      <h2 class="h-md">How would you like to connect with DMGN?</h2>
+      <p class="measure">
+        Select a category to open its application form.
+      </p>
+
+      <div class="registration-picker" role="group"
+        aria-label="Choose registration type">
+
+        <button class="registration-choice is-active"
+          type="button" data-form-choice="project" aria-pressed="true">
+          <span class="registration-icon" aria-hidden="true">✦</span>
+          <strong>Project enquiry</strong>
+          <span>Clients, brands and organisations</span>
+        </button>
+
+        <button class="registration-choice" type="button"
+          data-form-choice="academy" aria-pressed="false">
+          <span class="registration-icon" aria-hidden="true">◎</span>
+          <strong>AI Academy</strong>
+          <span>Students, educators and professionals</span>
+        </button>
+
+        <button class="registration-choice" type="button"
+          data-form-choice="youth" aria-pressed="false">
+          <span class="registration-icon" aria-hidden="true">◈</span>
+          <strong>Youth membership</strong>
+          <span>Fadukpe Youth Governance</span>
+        </button>
+
+        <button class="registration-choice" type="button"
+          data-form-choice="partnership" aria-pressed="false">
+          <span class="registration-icon" aria-hidden="true">◇</span>
+          <strong>Partnership</strong>
+          <span>Institutions and collaborators</span>
+        </button>
+
+        <button class="registration-choice" type="button"
+          data-form-choice="initiative" aria-pressed="false">
+          <span class="registration-icon" aria-hidden="true">＋</span>
+          <strong>DMGN Initiatives</strong>
+          <span>Community and programme participation</span>
+        </button>
+
+        <button class="registration-choice" type="button"
+          data-form-choice="general" aria-pressed="false">
+          <span class="registration-icon" aria-hidden="true">✉</span>
+          <strong>General contact</strong>
+          <span>Questions and other requests</span>
+        </button>
+      </div>
+
+      <div class="registration-panel">
+        <p class="eyebrow" id="form-eyebrow">Work with DMGN</p>
+        <h2 class="h-md" id="form-heading">Start a project</h2>
+        <p class="hint" id="form-description">
+          Tell us about your brand, challenge and timeline.
+        </p>
+
+        <div class="form-progress" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+        <p class="hint" id="step-label">Step 1 of 2</p>
+
+        <p class="form-status" id="form-status"
+          role="status" aria-live="polite"></p>
+
+        <form class="form" id="dmgn-form" novalidate>
+          <input type="hidden" name="applicationType"
+            id="application-type" value="project">
+
+          <!-- STEP ONE -->
+          <div class="form-step" data-step="1">
+
+            <div class="form__grid form__grid--2">
+              <div class="field-group">
+                <label for="fullName">Full name *</label>
+                <input class="control" id="fullName" name="fullName"
+                  autocomplete="name" minlength="2" maxlength="100" required>
+                <p class="form-error" data-error="fullName"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="email">Email address *</label>
+                <input class="control" id="email" name="email"
+                  type="email" autocomplete="email" maxlength="254" required>
+                <p class="form-error" data-error="email"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="phone">Phone / WhatsApp *</label>
+                <input class="control" id="phone" name="phone"
+                  type="tel" autocomplete="tel" inputmode="tel"
+                  maxlength="30" required>
+                <p class="form-error" data-error="phone"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="location">City and state *</label>
+                <input class="control" id="location" name="location"
+                  maxlength="120" placeholder="e.g. Minna, Niger State" required>
+                <p class="form-error" data-error="location"></p>
+              </div>
+            </div>
+
+            <!-- PROJECT FIELDS -->
+            <div data-fields-for="project">
+              <div class="form__grid form__grid--2">
+                <div class="field-group">
+                  <label for="company">Company or organisation</label>
+                  <input class="control" id="company" name="company"
+                    maxlength="150">
+                </div>
+                <div class="field-group">
+                  <label for="projectType">Project type *</label>
+                  <select class="control" id="projectType" name="projectType">
+                    <option value="">Select one</option>
+                    <option>Brand Identity</option>
+                    <option>Website / Digital</option>
+                    <option>Campaign</option>
+                    <option>Content</option>
+                    <option>Marketing</option>
+                    <option>Creative Production</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="form-error" data-error="projectType"></p>
+                </div>
+                <div class="field-group">
+                  <label for="budget">Budget range</label>
+                  <select class="control" id="budget" name="budget">
+                    <option value="">Prefer not to say</option>
+                    <option>Under ₦500,000</option>
+                    <option>₦500,000 – ₦2,000,000</option>
+                    <option>₦2,000,000 – ₦5,000,000</option>
+                    <option>Over ₦5,000,000</option>
+                    <option>Not yet defined</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="timeline">Timeline</label>
+                  <select class="control" id="timeline" name="timeline">
+                    <option value="">Select one</option>
+                    <option>As soon as possible</option>
+                    <option>Within 1 month</option>
+                    <option>1–3 months</option>
+                    <option>3–6 months</option>
+                    <option>Exploring options</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- ACADEMY FIELDS -->
+            <div data-fields-for="academy" hidden>
+              <div class="form__grid form__grid--2">
+                <div class="field-group">
+                  <label for="academyCategory">Applicant category *</label>
+                  <select class="control" id="academyCategory" name="academyCategory">
+                    <option value="">Select one</option>
+                    <option>Student</option>
+                    <option>Educator</option>
+                    <option>Researcher</option>
+                    <option>Entrepreneur</option>
+                    <option>Business professional</option>
+                    <option>Community member</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="form-error" data-error="academyCategory"></p>
+                </div>
+                <div class="field-group">
+                  <label for="institution">School or organisation</label>
+                  <input class="control" id="institution" name="institution"
+                    maxlength="160">
+                </div>
+                <div class="field-group">
+                  <label for="academyExperience">AI experience</label>
+                  <select class="control" id="academyExperience" name="academyExperience">
+                    <option value="">Select one</option>
+                    <option>Beginner</option>
+                    <option>Some experience</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="academyFormat">Preferred learning format</label>
+                  <select class="control" id="academyFormat" name="academyFormat">
+                    <option value="">No preference</option>
+                    <option>Online</option>
+                    <option>In person</option>
+                    <option>Hybrid</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint">The proposed AI Academy programme is six weeks. Dates, fees and admission arrangements should be confirmed by DMGN.</p>
+            </div>
+
+            <!-- YOUTH MEMBERSHIP FIELDS -->
+            <div data-fields-for="youth" hidden>
+              <div class="form__grid form__grid--2">
+                <div class="field-group">
+                  <label for="ageRange">Age range *</label>
+                  <select class="control" id="ageRange" name="ageRange">
+                    <option value="">Select age range</option>
+                    <option>Under 18</option>
+                    <option>18–24</option>
+                    <option>25–30</option>
+                    <option>31–35</option>
+                    <option>Above 35</option>
+                  </select>
+                  <p class="form-error" data-error="ageRange"></p>
+                </div>
+                <div class="field-group">
+                  <label for="youthInterest">Area of interest *</label>
+                  <select class="control" id="youthInterest" name="youthInterest">
+                    <option value="">Choose an area</option>
+                    <option>Leadership and governance</option>
+                    <option>Community development</option>
+                    <option>Volunteering</option>
+                    <option>Education and skills</option>
+                    <option>Entrepreneurship</option>
+                    <option>Advocacy</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="form-error" data-error="youthInterest"></p>
+                </div>
+                <div class="field-group">
+                  <label for="youthOccupation">Occupation or current activity</label>
+                  <input class="control" id="youthOccupation" name="youthOccupation"
+                    maxlength="120">
+                </div>
+                <div class="field-group">
+                  <label for="youthExperience">Previous volunteering or leadership experience</label>
+                  <select class="control" id="youthExperience" name="youthExperience">
+                    <option value="">Select one</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>Some informal experience</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint">Applicants under 18 may require parent or guardian consent before participation. Membership criteria and approval are determined by the programme administrators.</p>
+            </div>
+
+            <!-- PARTNERSHIP FIELDS -->
+            <div data-fields-for="partnership" hidden>
+              <div class="form__grid form__grid--2">
+                <div class="field-group">
+                  <label for="partnerOrg">Organisation name *</label>
+                  <input class="control" id="partnerOrg" name="partnerOrg"
+                    maxlength="160">
+                  <p class="form-error" data-error="partnerOrg"></p>
+                </div>
+                <div class="field-group">
+                  <label for="partnerRole">Your position or role</label>
+                  <input class="control" id="partnerRole" name="partnerRole"
+                    maxlength="100">
+                </div>
+                <div class="field-group">
+                  <label for="partnerType">Organisation type</label>
+                  <select class="control" id="partnerType" name="partnerType">
+                    <option value="">Select one</option>
+                    <option>Business</option>
+                    <option>NGO</option>
+                    <option>Educational institution</option>
+                    <option>Government institution</option>
+                    <option>Community organisation</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="partnershipArea">Collaboration area</label>
+                  <select class="control" id="partnershipArea" name="partnershipArea">
+                    <option value="">Select one</option>
+                    <option>Education and training</option>
+                    <option>Community development</option>
+                    <option>Creative and media</option>
+                    <option>Technology</option>
+                    <option>Sponsorship or support</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- INITIATIVE FIELDS -->
+            <div data-fields-for="initiative" hidden>
+              <div class="form__grid form__grid--2">
+                <div class="field-group">
+                  <label for="initiativeInterest">Initiative of interest *</label>
+                  <select class="control" id="initiativeInterest" name="initiativeInterest">
+                    <option value="">Select an area</option>
+                    <option>Education and learning</option>
+                    <option>Youth development</option>
+                    <option>Community engagement</option>
+                    <option>Digital skills</option>
+                    <option>Creative development</option>
+                    <option>Other / not sure yet</option>
+                  </select>
+                  <p class="form-error" data-error="initiativeInterest"></p>
+                </div>
+                <div class="field-group">
+                  <label for="participation">How would you participate?</label>
+                  <select class="control" id="participation" name="participation">
+                    <option value="">Select one</option>
+                    <option>Participant</option>
+                    <option>Volunteer</option>
+                    <option>Mentor</option>
+                    <option>Organisation</option>
+                    <option>Supporter</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP TWO -->
+          <div class="form-step" data-step="2" hidden>
+            <div class="field-group">
+              <label for="message" id="message-label">Project description *</label>
+              <textarea class="control" id="message" name="message"
+                rows="7" minlength="20" maxlength="3000"
+                placeholder="Tell us about your goals, needs and expectations."
+                required></textarea>
+              <div class="row form-description-meta">
+                <p class="hint" id="message-hint">Please provide at least 20 characters.</p>
+                <p class="hint" id="message-count" aria-live="polite">0 / 3000</p>
+              </div>
+              <p class="form-error" data-error="message"></p>
+            </div>
+
+            <div data-fields-for="academy" hidden>
+              <div class="field-group">
+                <label for="learningGoals">What would you most like to learn?</label>
+                <input class="control" id="learningGoals" name="learningGoals"
+                  maxlength="300">
+              </div>
+            </div>
+
+            <div data-fields-for="youth" hidden>
+              <div class="field-group">
+                <label for="leadershipMotivation">Why would you like to join Fadukpe Youth Governance?</label>
+                <textarea class="control" id="leadershipMotivation"
+                  name="leadershipMotivation" rows="4" maxlength="1000"></textarea>
+              </div>
+            </div>
+
+            <div data-fields-for="partnership" hidden>
+              <div class="field-group">
+                <label for="partnershipProposal">What collaboration would you like to explore?</label>
+                <textarea class="control" id="partnershipProposal"
+                  name="partnershipProposal" rows="4" maxlength="1500"></textarea>
+              </div>
+            </div>
+
+            <div data-fields-for="initiative" hidden>
+              <div class="field-group">
+                <label for="skills">Skills or experience you can contribute</label>
+                <input class="control" id="skills" name="skills" maxlength="300">
+              </div>
+            </div>
+
+            <div data-fields-for="project">
+              <div class="field-group">
+                <label for="referral">How did you hear about DMGN?</label>
+                <input class="control" id="referral" name="referral" maxlength="150">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="consent-row" for="consent">
+                <input type="checkbox" id="consent" name="consent" required>
+                <span>I agree that DMGN may use the information I provide to respond to this enquiry or application. I understand that submitting this form does not guarantee acceptance, membership, enrolment or partnership.</span>
+              </label>
+              <p class="form-error" data-error="consent"></p>
+            </div>
+
+            <div class="field-group">
+              <label class="consent-row" for="updates">
+                <input type="checkbox" id="updates" name="updates" value="Yes">
+                <span>I would also like to receive relevant DMGN programme and opportunity updates.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--secondary" type="button"
+              id="back-button" hidden>Back</button>
+            <button class="btn btn--primary" type="button"
+              id="next-button">Continue</button>
+            <button class="btn btn--primary" type="submit"
+              id="submit-button" hidden>Prepare submission email</button>
+          </div>
+
+          <p class="registration-note">
+            This version prepares an email to DMGN. You must review and
+            send that email yourself. Do not enter passwords, payment-card
+            information or sensitive identity documents.
+          </p>
+        </form>
+
+        <div id="form-success" class="cap" hidden tabindex="-1" role="status">
+          <p class="eyebrow">Next step</p>
+          <h2 class="h-md">Your email application is ready.</h2>
+          <p>Your email app should open with your information prepared.
+            Review it and press Send to deliver your application.</p>
+          <a class="btn btn--primary" href="mailto:contactdmgn@gmail.com">Email DMGN directly</a>
+          <button class="btn btn--secondary" type="button"
+            id="new-application">Start another application</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell grid grid--2 items-start">
+      <div class="cap" data-reveal>
+        <p class="eyebrow">Talk to us directly</p>
+        <h2 class="h-md">DMGN contact details</h2>
+        <address class="contact-list">
+          <a href="mailto:contactdmgn@gmail.com">contactdmgn@gmail.com</a>
+          <a href="tel:+2349067628213">+234 906 762 8213</a>
+          <a href="https://wa.me/message/H3LS7DGKO65VM1"
+             target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+          <span>ZB 76 Aliyu Maiyaki Street, Fadukpe<br>Minna, Niger State, Nigeria</span>
+        </address>
+      </div>
+
+      <div class="cap" data-reveal>
+        <p class="eyebrow">What happens next</p>
+        <h2 class="h-md">After you apply</h2>
+        <ul>
+          <li>DMGN reviews the enquiry or application.</li>
+          <li>The team may contact you for additional information.</li>
+          <li>Project engagements, programme admission and membership are confirmed separately.</li>
+        </ul>
+        <p class="hint">Submitting an application is not confirmation of admission, membership, funding or partnership.</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 
@@ -215,18 +666,16 @@
         <h2>DMGN</h2>
         <p class="text-muted mt-hair">Creative Agency</p>
         <p class="text-muted measure mt-4 text-sm">
-          Deeni Maiyaki Global Network is a creative agency working across strategy, brand identity,
-          digital experiences, content and campaigns.
+          Deeni Maiyaki Global Network is a creative agency working across
+          strategy, brand identity, digital experiences, content and campaigns.
         </p>
-        <!-- Only channels with a verified destination in the DMGN source are linked here.
-             See AUDIT.md → "Social channels" before adding more. -->
         <div class="social">
-          <a href="https://discord.gg/EV6gJRPthb" rel="noopener" target="_blank" aria-label="DMGN community on Discord">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.4A16.7 16.7 0 0 0 15.2 4.1l-.2.4a12.6 12.6 0 0 1 3.7 1.9 15.9 15.9 0 0 0-13.4 0 12.6 12.6 0 0 1 3.7-1.9l-.2-.4A16.7 16.7 0 0 0 4.7 5.4C2.1 9.3 1.4 13 1.7 16.7a16.8 16.8 0 0 0 5.1 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a16.8 16.8 0 0 0 5.1-2.6c.4-4.3-.7-8-3-11.3ZM8.6 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z"/></svg>
-          </a>
-          <a href="https://wa.me/message/H3LS7DGKO65VM1" rel="noopener" target="_blank" aria-label="Message DMGN on WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.25-.13-1.48-.73-1.7-.81s-.4-.13-.56.13-.64.8-.79.97-.29.19-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.33a.45.45 0 0 0 0-.43c0-.13-.56-1.36-.77-1.86s-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.27 3.77c1.59.69 2.21.75 3 .63a2.55 2.55 0 0 0 1.68-1.19 2.08 2.08 0 0 0 .14-1.18c-.06-.11-.23-.17-.48-.29Z"/></svg>
-          </a>
+          <a href="https://discord.gg/EV6gJRPthb"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="DMGN community on Discord">Discord</a>
+          <a href="https://wa.me/message/H3LS7DGKO65VM1"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Message DMGN on WhatsApp">WhatsApp</a>
         </div>
       </div>
 
@@ -262,13 +711,222 @@
     </div>
 
     <div class="footer__base">
-      <p>&copy; 2026 Deeni Maiyaki Global Network. All rights reserved.</p>
+      <p>&copy; <span data-year>2026</span> Deeni Maiyaki Global Network. All rights reserved.</p>
       <p>Minna · Nigeria · Working worldwide</p>
     </div>
   </div>
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/contact-form.js" defer></script>
+
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("dmgn-form");
+  if (!form) return;
+
+  const recipient = "contactdmgn@gmail.com";
+  const choices = [...document.querySelectorAll("[data-form-choice]")];
+  const panels = [...form.querySelectorAll("[data-fields-for]")];
+  const steps = [...form.querySelectorAll(".form-step")];
+
+  const headings = {
+    project: ["Work with DMGN", "Start a project", "Tell us about your brand, challenge and timeline.", "Project description"],
+    academy: ["DMGN AI Academy", "Register your interest", "Apply your interest in the proposed six-week AI Academy programme.", "Learning goals and motivation"],
+    youth: ["Fadukpe Youth Governance", "Youth membership application", "Tell us about your interests and how you would like to contribute.", "Your motivation"],
+    partnership: ["Work together", "Partnership enquiry", "Introduce your organisation and proposed collaboration.", "Partnership proposal"],
+    initiative: ["DMGN Initiatives", "Register your interest", "Tell us which community or development opportunities interest you.", "Your interests and contribution"],
+    general: ["Get in touch", "General contact", "Send DMGN a question or message.", "Your message"]
+  };
+
+  let type = "project";
+  let step = 1;
+
+  const $ = id => document.getElementById(id);
+  const val = id => $(id) ? $(id).value.trim() : "";
+
+  function showStatus(message, error) {
+    const status = $("form-status");
+    status.textContent = message;
+    status.className = "form-status" + (error ? " error" : "");
+  }
+
+  function clearErrors() {
+    form.querySelectorAll("[data-error]").forEach(el => el.textContent = "");
+    form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+  }
+
+  function chooseType(nextType) {
+    if (!headings[nextType]) return;
+    type = nextType;
+    form.reset();
+    clearErrors();
+
+    $("application-type").value = type;
+    $("form-eyebrow").textContent = headings[type][0];
+    $("form-heading").textContent = headings[type][1];
+    $("form-description").textContent = headings[type][2];
+    $("message-label").textContent = headings[type][3] + " *";
+
+    choices.forEach(button => {
+      const active = button.dataset.formChoice === type;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    panels.forEach(panel => {
+      const active = panel.dataset.fieldsFor === type;
+      panel.hidden = !active;
+      panel.querySelectorAll("input,select,textarea").forEach(control => {
+        control.disabled = !active;
+      });
+    });
+
+    $("form-success").hidden = true;
+    form.hidden = false;
+    showStep(1);
+    updateCounter();
+    showStatus("");
+  }
+
+  function showStep(nextStep) {
+    step = nextStep;
+    steps.forEach(panel => {
+      panel.hidden = Number(panel.dataset.step) !== step;
+    });
+    $("back-button").hidden = step === 1;
+    $("next-button").hidden = step === 2;
+    $("submit-button").hidden = step !== 2;
+    $("step-label").textContent = "Step " + step + " of 2";
+    $("progress-bar").style.width = step === 1 ? "50%" : "100%";
+  }
+
+  function validateStep(number) {
+    clearErrors();
+    const panel = form.querySelector('.form-step[data-step="' + number + '"]');
+    const controls = [...panel.querySelectorAll("input,select,textarea")];
+    let firstInvalid = null;
+
+    controls.forEach(control => {
+      if (control.disabled) return;
+
+      let message = "";
+      if (control.required && !control.value.trim()) {
+        message = "This field is required.";
+      } else if (control.type === "email" && control.value && !control.validity.valid) {
+        message = "Enter a valid email address.";
+      } else if (control.id === "message" && control.value.trim().length < 20) {
+        message = "Please enter at least 20 characters.";
+      }
+
+      if (message) {
+        control.setAttribute("aria-invalid", "true");
+        const error = form.querySelector('[data-error="' + control.id + '"]');
+        if (error) error.textContent = message;
+        if (!firstInvalid) firstInvalid = control;
+      }
+    });
+
+    if (firstInvalid) {
+      showStatus("Please correct the highlighted fields.", true);
+      firstInvalid.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function updateCounter() {
+    $("message-count").textContent = $("message").value.length + " / 3000";
+  }
+
+  function buildEmail() {
+    const names = {
+      project: "Project enquiry",
+      academy: "AI Academy application",
+      youth: "Fadukpe Youth Governance membership application",
+      partnership: "Partnership enquiry",
+      initiative: "DMGN Initiatives application",
+      general: "General enquiry"
+    };
+
+    const lines = [
+      "DMGN — " + names[type],
+      "================================",
+      ""
+    ];
+
+    [...form.elements].forEach(control => {
+      if (!control.name || control.disabled || control.type === "button" ||
+          control.type === "submit" || control.type === "hidden") return;
+      if (control.type === "checkbox" && !control.checked) return;
+      if (!control.value.trim()) return;
+
+      lines.push(control.name + ": " + (control.type === "checkbox" ? "Yes" : control.value.trim()));
+    });
+
+    lines.push("", "================================");
+    lines.push("Sent through the DMGN website registration centre.");
+
+    const subject = "DMGN " + names[type] + " — " + val("fullName");
+    return "mailto:" + recipient +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  choices.forEach(button => {
+    button.addEventListener("click", () => {
+      chooseType(button.dataset.formChoice);
+    });
+  });
+
+  $("next-button").addEventListener("click", () => {
+    if (validateStep(1)) {
+      showStep(2);
+      $("message").focus();
+    }
+  });
+
+  $("back-button").addEventListener("click", () => {
+    showStep(1);
+    $("next-button").focus();
+  });
+
+  $("message").addEventListener("input", updateCounter);
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!validateStep(2)) return;
+
+    if (!$("consent").checked) {
+      const error = form.querySelector('[data-error="consent"]');
+      error.textContent = "Please agree to the information notice.";
+      $("consent").focus();
+      return;
+    }
+
+    const mailto = buildEmail();
+    form.hidden = true;
+    $("form-success").hidden = false;
+    $("form-success").focus();
+
+    showStatus("Your email application is being opened.");
+    window.location.href = mailto;
+  });
+
+  $("new-application").addEventListener("click", () => {
+    chooseType("project");
+    $("registration").scrollIntoView({behavior:"smooth"});
+  });
+
+  document.querySelectorAll("[data-year]").forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  chooseType("project");
+})();
+</script>
+
 </body>
 </html>
