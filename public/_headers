@@ -1,34 +1,85 @@
-# Cloudflare Pages — response headers.
-# Order matters: later, more specific rules add to earlier ones.
+
+# =========================================================
+# DMGN — GLOBAL SECURITY & CACHE HEADERS
+# Website: https://www.deenimaiyaki.com.ng
+# Platform: Cloudflare Pages
+# =========================================================
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  X-Frame-Options: DENY
+  X-Frame-Options: SAMEORIGIN
   Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
-# Fingerprint asset filenames before extending this to a year (see DEPLOYMENT.md).
-/assets/css/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-/assets/js/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' mailto:; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; upgrade-insecure-requests
+
+# =========================================================
+# HTML PAGES — ALWAYS REVALIDATE
+# =========================================================
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# =========================================================
+# CSS AND JAVASCRIPT
+# =========================================================
+
+/*.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# =========================================================
+# IMAGES
+# =========================================================
 
 /assets/img/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+  Cache-Control: public, max-age=2592000
+
+# =========================================================
+# FONTS
+# =========================================================
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
 
-/favicon.png
+# =========================================================
+# FAVICONS AND BRAND ASSETS
+# =========================================================
+
+/favicon.ico
   Cache-Control: public, max-age=604800
 
-/sitemap.xml
-  Cache-Control: public, max-age=3600
+/favicon*
+  Cache-Control: public, max-age=604800
 
-/insights/feed.xml
-  Cache-Control: public, max-age=3600
+# =========================================================
+# SEO FILES
+# =========================================================
+
+/robots.txt
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  Cache-Control: public, max-age=86400
+
+# =========================================================
+# ADMIN AND DASHBOARD — NO CACHING
+# NOTE: These headers do not provide authentication.
+# =========================================================
+
+/admin/*
+  Cache-Control: no-store, no-cache, must-revalidate, private
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/dashboard/*
+  Cache-Control: no-store, no-cache, must-revalidate, private
+  X-Robots-Tag: noindex, nofollow, noarchive
