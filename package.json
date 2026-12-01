@@ -7,7 +7,7 @@
     "build": "node scripts/build.js && node scripts/build-portal.js",
     "build:portal": "node scripts/build-portal.js",
     "build:images": "bash scripts/build-images.sh",
-    "dev": "wrangler pages dev public --compatibility-date=2026-05-01",
+    "dev": "wrangler pages dev public --d1 DB=dmgn-auth --persist-to=.wrangler/state --compatibility-date=2026-05-01",
     "serve": "node scripts/build.js && node scripts/build-portal.js && npx --yes http-server public -p 8787 -c-1",
     "audit": "node scripts/audit.js"
   },
