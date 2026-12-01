@@ -1,135 +1,346 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101a32">
-<title>DMGN AI Academy | Admin Dashboard</title>
-<style>
-:root{--navy:#101a32;--navy2:#172544;--gold:#e9b949;--ink:#172033;--muted:#687386;--line:#e7eaf0;--bg:#f4f6fa;--white:#fff;--green:#16845b;--red:#c44343;--blue:#3269c8;--shadow:0 12px 35px rgba(17,31,57,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:18px}.brand strong{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:#b8c3d7}.nav-label{color:#8493ad;font-size:11px;text-transform:uppercase;letter-spacing:.14em;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#cbd4e3;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#243657;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;border:1px solid #344461;border-radius:12px;padding:13px;color:#bac5d7;font-size:12px}.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}.crumb{font-weight:700}.top-right{display:flex;align-items:center;gap:12px}.avatar{width:36px;height:36px;border-radius:50%;background:#e9eef8;color:var(--navy);display:grid;place-items:center;font-weight:800}.wrap{max-width:1450px;margin:auto;padding:30px 32px 60px}.page-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.page-head h1{font-size:27px;line-height:1.2;margin:5px 0}.sub{color:var(--muted);margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px 14px;font-weight:700}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.danger{color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:10px;background:#f0f3f9;display:grid;place-items:center}.stat strong{display:block;font-size:27px;margin:11px 0 1px}.stat small{color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.panel-head h2{font-size:16px;margin:0}.panel-body{padding:20px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.field{border:1px solid #dce1e9;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);min-width:0}.search{min-width:230px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #edf0f4;vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#fafbfd}td{font-size:13px}.person{font-weight:750}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800;background:#eef1f6;color:#566174}.pill.pending{background:#fff4d9;color:#936500}.pill.paid,.pill.active,.pill.approved{background:#e4f6ee;color:#16734f}.pill.unpaid,.pill.rejected{background:#fdeaea;color:#a33131}.pill.review{background:#eaf1ff;color:#315fae}.empty{text-align:center;padding:35px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.section{display:none}.section.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-field{display:grid;gap:6px}.form-field label{font-size:12px;font-weight:750;color:#4f5b70}.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid #dce1e9;border-radius:9px;padding:10px 11px;background:#fff}.form-field textarea{min-height:90px;resize:vertical}.span2{grid-column:1/-1}.notice{background:#fff8e8;border:1px solid #f3dfac;color:#735516;border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:18px}.success{background:#e8f7ef;color:#176b49;border:1px solid #c7ead7;padding:10px 12px;border-radius:9px;margin-bottom:12px;display:none}.actions-cell{white-space:nowrap}.actions-cell button{margin-right:4px}.modal-backdrop{position:fixed;inset:0;background:#0c1528a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:15px;width:min(650px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0004}.modal-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.modal-content{padding:20px}.close{border:0;background:#f0f2f6;border-radius:8px;width:32px;height:32px}.footer-note{text-align:center;color:#8993a3;font-size:12px;margin-top:24px}.mobile-menu{display:none}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:15;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{padding:0 17px}.wrap{padding:22px 16px 45px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
-@media(max-width:520px){.cards{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.page-head{display:block}.actions{margin-top:14px}.topbar{height:65px}.wrap{padding-top:18px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.search{min-width:100%}.panel-head{align-items:flex-start;flex-direction:column}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DMGN AI Academy | Artificial Intelligence Training Nigeria 2026/2027</title>
+  <meta name="description" content="Practical Artificial Intelligence training for students, teachers, researchers, entrepreneurs and communities across Nigeria.">
+  <link rel="canonical" href="https://www.deenimaiyaki.com.ng/ai-academy/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#063d1d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DMGN — Deeni Maiyaki Global Network">
+  <meta property="og:title" content="DMGN AI Academy 2026/2027">
+  <meta property="og:description" content="Learn AI. Create Opportunities. Transform Communities.">
+  <meta property="og:url" content="https://www.deenimaiyaki.com.ng/ai-academy/">
+  <meta property="og:image" content="https://www.deenimaiyaki.com.ng/assets/img/og-dmgn.jpg">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    :root{--ag:#006400;--ad:#063d1d;--gold:#d4af37;--ink:#151915;--muted:#657067;--paper:#f5f7f3}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:6rem}
+    body{margin:0}
+    a{overflow-wrap:anywhere}
+    .academy-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,#247b43 0,transparent 32%),linear-gradient(135deg,#052b16,var(--ad) 55%,#08712d);color:#fff}
+    .academy-hero .shell{padding-block:clamp(4rem,9vw,8rem)}
+    .academy-hero h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:.98;max-width:950px;margin:.7rem auto 1.2rem;letter-spacing:-.045em}
+    .academy-hero .lede{max-width:740px;margin:1rem auto;color:#e8f1e9}
+    .academy-hero .eyebrow{color:#f2d979}
+    .academy-hero .btn--primary{background:var(--gold);color:#171717;border-color:var(--gold)}
+    .academy-kicker{display:inline-flex;padding:.45rem .8rem;border:1px solid #ffffff55;border-radius:999px;font-size:.85rem}
+    .academy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .academy-card{height:100%;padding:1.4rem;border:1px solid #dfe6dd;border-radius:1rem;background:#fff}
+    .academy-card h3{margin-top:0}
+    .academy-week{border-left:4px solid var(--ag)}
+    .academy-price{font-size:1.8rem;font-weight:800;color:var(--ag);margin:.4rem 0}
+    .academy-muted{color:var(--muted)}
+    .academy-band{background:var(--paper)}
+    .academy-form-wrap{max-width:850px;margin-inline:auto}
+    .academy-form{display:grid;gap:1rem}
+    .academy-form .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .academy-form label{display:block;font-weight:650;margin-bottom:.4rem}
+    .academy-form .control{width:100%;min-height:48px}
+    .academy-form textarea.control{min-height:125px}
+    .academy-form fieldset{border:1px solid #d9e1d8;border-radius:.8rem;padding:1rem}
+    .academy-form legend{font-weight:750;padding:0 .4rem}
+    .academy-check{display:flex;gap:.7rem;align-items:flex-start}
+    .academy-check input{margin-top:.35rem}
+    .academy-status{padding:.8rem;border-radius:.6rem;background:#eaf4eb;color:#164c22;min-height:2.5rem}
+    .academy-status:empty{display:none}
+    .academy-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+    .academy-tabs button{border:1px solid #cbd8ca;background:#fff;border-radius:999px;padding:.65rem 1rem;cursor:pointer;font:inherit}
+    .academy-tabs button[aria-selected=true]{background:var(--ad);color:#fff;border-color:var(--ad)}
+    .academy-panel[hidden]{display:none}
+    .academy-faq details{padding:1rem 0;border-bottom:1px solid #dfe5de}
+    .academy-faq summary{font-weight:750;cursor:pointer}
+    .academy-steps{counter-reset:steps;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .academy-step{padding:1.2rem;border-radius:.8rem;background:#fff;border:1px solid #e1e7df}
+    .academy-step:before{counter-increment:steps;content:"0" counter(steps);display:block;color:var(--ag);font-weight:800;margin-bottom:.5rem}
+    .academy-footer{background:#101812;color:#fff;padding:2rem 0}
+    .academy-footer a{color:#fff}
+    .academy-small{font-size:.9rem}
+    .academy-form [aria-invalid=true]{border-color:#b42318!important;outline-color:#b42318}
+    @media(max-width:760px){.academy-grid,.academy-steps{grid-template-columns:1fr}.academy-form .form-grid{grid-template-columns:1fr}.academy-hero .shell{padding-block:4rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"EducationalOrganization","@id":"https://www.deenimaiyaki.com.ng/ai-academy/#organization","name":"DMGN AI Academy","url":"https://www.deenimaiyaki.com.ng/ai-academy/","parentOrganization":{"@type":"Organization","name":"Deeni Maiyaki Global Network","url":"https://www.deenimaiyaki.com.ng/"}},
+    {"@type":"Course","name":"DMGN AI Academy Six-Week Artificial Intelligence Certificate Programme","description":"Practical training in AI foundations, prompt engineering, education, research, content creation, entrepreneurship and productivity.","provider":{"@id":"https://www.deenimaiyaki.com.ng/ai-academy/#organization"},"educationalLevel":"Beginner to intermediate","timeRequired":"P6W"}
+  ]}
+  </script>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark">D</div><div><strong>DMGN ACADEMY</strong><small>Administration</small></div></div>
-  <div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Dashboard navigation">
-    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
-    <button data-page="registrations"><span class="ico">♙</span>Registrations</button>
-    <button data-page="programmes"><span class="ico">▤</span>Programmes & fees</button>
-    <button data-page="cohorts"><span class="ico">◷</span>Cohorts</button>
-    <button data-page="certificates"><span class="ico">✧</span>Certificates</button>
-    <button data-page="reports"><span class="ico">▥</span>Reports & export</button>
-    <button data-page="settings"><span class="ico">⚙</span>Settings</button>
-  </nav></div>
-  <div class="side-note"><b>Local demo mode</b><br>Records are stored only in this browser on this device. This is not a secure, shared admin system.</div>
-</aside>
-<main class="main">
-<header class="topbar"><div class="top-right"><button class="btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><span class="crumb" id="crumb">Overview</span></div><div class="top-right"><span class="muted">DMGN AI Academy 2026/2027</span><div class="avatar">A</div></div></header>
-<div class="wrap">
-<section class="section active" id="page-overview">
- <div class="page-head"><div><div class="eyebrow">Academy workspace</div><h1>Dashboard overview</h1><p class="sub">Monitor applicant records, programme packages and academy operations.</p></div><div class="actions"><button class="btn" onclick="exportCSV()">Export registrations</button><button class="btn primary" onclick="openRegistration()">+ Add registration</button></div></div>
- <div class="notice"><b>Important:</b> This HTML dashboard runs in local demo mode. It does not receive public website form submissions, verify payments, send emails, or provide secure login. Connect a backend before using it with real student data.</div>
- <div class="cards">
-  <div class="stat"><div class="stat-top">Total registrations <span class="stat-icon">♙</span></div><strong id="statTotal">0</strong><small>Saved in this browser</small></div>
-  <div class="stat"><div class="stat-top">Awaiting review <span class="stat-icon">◷</span></div><strong id="statReview">0</strong><small>Pending applications</small></div>
-  <div class="stat"><div class="stat-top">Marked paid <span class="stat-icon">✓</span></div><strong id="statPaid">0</strong><small>Manual status only</small></div>
-  <div class="stat"><div class="stat-top">Recorded revenue <span class="stat-icon">₦</span></div><strong id="statRevenue">₦0</strong><small>Based on manually marked payments</small></div>
- </div>
- <div class="grid2">
-  <div class="panel"><div class="panel-head"><h2>Recent registrations</h2><button class="btn small" onclick="showPage('registrations')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Package</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
-  <div class="panel"><div class="panel-head"><h2>Programme packages</h2><span class="muted">Current listed fees</span></div><div class="panel-body" id="packageSummary"></div></div>
- </div>
-</section>
-<section class="section" id="page-registrations">
- <div class="page-head"><div><div class="eyebrow">Applicant management</div><h1>Registrations</h1><p class="sub">Add, review, update and export academy applicant records.</p></div><div class="actions"><button class="btn" onclick="exportCSV()">Export CSV</button><button class="btn primary" onclick="openRegistration()">+ Add registration</button></div></div>
- <div class="panel"><div class="panel-head"><h2>Applicant directory</h2><div class="toolbar"><input class="field search" id="searchInput" placeholder="Search name, email, phone…" oninput="renderRegistrations()"><select class="field" id="statusFilter" onchange="renderRegistrations()"><option value="">All statuses</option><option>Pending</option><option>Under review</option><option>Approved</option><option>Rejected</option></select><select class="field" id="paymentFilter" onchange="renderRegistrations()"><option value="">All payment states</option><option>Unpaid</option><option>Paid</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Contact</th><th>Package</th><th>Application</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="registrationRows"></tbody></table></div><div class="empty" id="regEmpty"><b>No registrations yet</b>Add a record manually or connect a backend to receive website submissions.</div></div>
-</section>
-<section class="section" id="page-programmes">
- <div class="page-head"><div><div class="eyebrow">Course configuration</div><h1>Programmes & fees</h1><p class="sub">Edit the package labels and fees displayed in this local dashboard.</p></div></div>
- <div class="notice">These settings affect this dashboard only. They do not automatically update the public AI Academy page or any payment checkout.</div>
- <div class="panel"><div class="panel-head"><h2>Academy packages</h2><button class="btn primary" onclick="savePackages()">Save package changes</button></div><div class="panel-body"><div class="form-grid" id="packageFields"></div></div></div>
- <div class="panel"><div class="panel-head"><h2>Curriculum outline</h2><span class="muted">Six-week programme</span></div><div class="panel-body"><ol><li>AI foundations, responsible use and digital readiness</li><li>Prompt engineering and effective AI conversations</li><li>AI for education, research and productivity</li><li>AI for design, content and communication</li><li>AI for entrepreneurship, marketing and business workflows</li><li>Capstone project, presentation and next steps</li></ol><p class="muted">Adjust this outline to match the final approved curriculum before publishing.</p></div></div>
-</section>
-<section class="section" id="page-cohorts">
- <div class="page-head"><div><div class="eyebrow">Learning operations</div><h1>Cohorts</h1><p class="sub">Create cohort labels and assign applicants to a group.</p></div><div class="actions"><button class="btn primary" onclick="addCohort()">+ Add cohort</button></div></div>
- <div class="panel"><div class="panel-head"><h2>Available cohorts</h2></div><div class="panel-body" id="cohortList"></div></div>
- <div class="panel"><div class="panel-head"><h2>Assign applicants</h2></div><div class="panel-body"><div class="form-grid"><div class="form-field"><label>Applicant</label><select id="assignApplicant"></select></div><div class="form-field"><label>Cohort</label><select id="assignCohort"></select></div><div class="span2"><button class="btn primary" onclick="assignCohort()">Assign applicant</button></div></div></div></div>
-</section>
-<section class="section" id="page-certificates">
- <div class="page-head"><div><div class="eyebrow">Learner completion</div><h1>Certificates</h1><p class="sub">Record certificate references for learners who have completed the programme.</p></div></div>
- <div class="notice">This creates a local certificate record only. It does not generate a secure, verifiable certificate document.</div>
- <div class="panel"><div class="panel-head"><h2>Issue certificate record</h2></div><div class="panel-body"><div class="form-grid"><div class="form-field"><label>Applicant</label><select id="certApplicant"></select></div><div class="form-field"><label>Certificate reference</label><input id="certRef" placeholder="e.g. DMGN-AI-2027-001"></div><div class="span2"><button class="btn primary" onclick="issueCertificate()">Save certificate record</button></div></div></div></div>
- <div class="panel"><div class="panel-head"><h2>Certificate register</h2></div><div class="table-wrap"><table><thead><tr><th>Learner</th><th>Reference</th><th>Date recorded</th></tr></thead><tbody id="certificateRows"></tbody></table></div><div class="empty" id="certEmpty">No certificate records yet.</div></div>
-</section>
-<section class="section" id="page-reports">
- <div class="page-head"><div><div class="eyebrow">Data & insights</div><h1>Reports & export</h1><p class="sub">Download the records currently saved in this browser.</p></div></div>
- <div class="grid2"><div class="panel"><div class="panel-head"><h2>Registration report</h2></div><div class="panel-body"><p class="muted">Export applicant details, programme, status, payment flag, cohort and timestamps as CSV.</p><button class="btn primary" onclick="exportCSV()">Download registrations CSV</button></div></div><div class="panel"><div class="panel-head"><h2>Backup</h2></div><div class="panel-body"><p class="muted">Download a JSON backup of the dashboard data or restore a previously exported backup.</p><button class="btn" onclick="backupData()">Download JSON backup</button><div style="height:10px"></div><input type="file" id="restoreFile" accept="application/json" class="field"><div style="height:8px"></div><button class="btn" onclick="restoreData()">Restore JSON backup</button></div></div></div>
-</section>
-<section class="section" id="page-settings">
- <div class="page-head"><div><div class="eyebrow">Workspace configuration</div><h1>Settings</h1><p class="sub">Configure visible academy contact information and local data controls.</p></div></div>
- <div class="panel"><div class="panel-head"><h2>Academy contact details</h2></div><div class="panel-body"><div class="form-grid"><div class="form-field"><label>Contact email</label><input id="settingEmail" value="contactdmgn@gmail.com"></div><div class="form-field"><label>Academy name</label><input id="settingName" value="DMGN AI Academy"></div><div class="span2"><button class="btn primary" onclick="saveSettings()">Save settings</button></div></div><p class="muted">These values are stored locally and do not alter the public site.</p></div></div>
- <div class="panel"><div class="panel-head"><h2>Local data controls</h2></div><div class="panel-body"><p class="muted">Clear all registrations, cohorts, certificates and local settings from this browser. This cannot delete data stored on a server.</p><button class="btn danger" onclick="clearData()">Clear local dashboard data</button></div></div>
-</section>
-<div class="footer-note">DMGN AI Academy Administration · Local front-end prototype · Not connected to a production database</div>
-</div></main></div>
-<div class="modal-backdrop" id="regModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add registration</h3><button class="close" onclick="closeRegistration()" aria-label="Close">×</button></div><div class="modal-content"><div class="success" id="formSuccess">Registration saved in this browser.</div><form id="registrationForm"><input type="hidden" id="editId"><div class="form-grid">
-<div class="form-field"><label for="fullName">Full name *</label><input id="fullName" required maxlength="100"></div>
-<div class="form-field"><label for="email">Email address *</label><input id="email" type="email" required></div>
-<div class="form-field"><label for="phone">Phone number *</label><input id="phone" required></div>
-<div class="form-field"><label for="state">State</label><input id="state"></div>
-<div class="form-field"><label for="institution">School / institution</label><input id="institution"></div>
-<div class="form-field"><label for="package">Package *</label><select id="package" required></select></div>
-<div class="form-field"><label for="appStatus">Application status</label><select id="appStatus"><option>Pending</option><option>Under review</option><option>Approved</option><option>Rejected</option></select></div>
-<div class="form-field"><label for="payment">Payment status</label><select id="payment"><option>Unpaid</option><option>Paid</option></select></div>
-<div class="form-field span2"><label for="reason">Reason / notes</label><textarea id="reason"></textarea></div>
-<div class="form-field span2"><label for="consent"><span><input id="consent" type="checkbox" style="width:auto"> Applicant consent recorded (confirm separately)</span></label></div>
-<div class="span2"><button class="btn primary" type="submit">Save registration</button> <button class="btn" type="button" onclick="closeRegistration()">Cancel</button></div>
-</div></form></div></div></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <div class="shell nav__inner">
+    <a class="brand" href="/" aria-label="DMGN home">
+      <span><span class="brand__name">DMGN</span><span class="brand__role">AI Academy</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary navigation">
+      <ul><li><a href="/">Home</a></li><li><a href="#programme">Programme</a></li><li><a href="#curriculum">Curriculum</a></li><li><a href="#packages">Packages</a></li><li><a href="#register">Register</a></li></ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm" href="#register">Apply now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="academy-nav-panel" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav__panel" id="academy-nav-panel" hidden>
+    <nav aria-label="Mobile navigation"><ul>
+      <li><a href="/">Home</a></li><li><a href="#programme">Programme</a></li><li><a href="#curriculum">Curriculum</a></li><li><a href="#packages">Packages</a></li><li><a href="#register">Register</a></li>
+    </ul></nav>
+    <a class="btn btn--primary" href="#register">Apply now</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="masthead field academy-hero">
+    <div class="shell" style="text-align:center">
+      <p class="academy-kicker">2026 / 2027 training programme</p>
+      <p class="eyebrow mt-5">Learn · Create · Build</p>
+      <h1>DMGN AI Academy</h1>
+      <p class="lede">Artificial Intelligence skills for education, business, creativity, research and community development.</p>
+      <p class="lede"><strong>Learn AI. Create Opportunities. Transform Communities.</strong></p>
+      <div class="btn-row" style="justify-content:center;margin-top:2rem">
+        <a class="btn btn--primary" href="#register">Register now</a>
+        <a class="btn btn--ghost" href="#curriculum">Explore curriculum</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="programme">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">About the academy</p>
+        <h2>Future-ready skills with practical impact.</h2>
+        <p class="lede">DMGN AI Academy is a practical Artificial Intelligence training initiative by Deeni Maiyaki Global Network. It is designed for students, teachers, researchers, entrepreneurs and communities who want to understand and apply AI in useful, responsible ways.</p>
+      </div>
+      <div class="academy-grid">
+        <article class="academy-card"><h3>AI for Education</h3><p>Study support, lesson planning, learning resources and exam preparation.</p></article>
+        <article class="academy-card"><h3>Research &amp; Academic Writing</h3><p>Research planning, literature discovery, outlining and academic productivity.</p></article>
+        <article class="academy-card"><h3>Creative Production</h3><p>AI-assisted design, visual concepts, presentations and content creation.</p></article>
+        <article class="academy-card"><h3>Entrepreneurship</h3><p>Business planning, idea development, marketing and customer engagement.</p></article>
+        <article class="academy-card"><h3>Digital Marketing</h3><p>Content strategy, social media workflows and campaign planning.</p></article>
+        <article class="academy-card"><h3>Community Development</h3><p>Explore responsible AI applications for local challenges and services.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section academy-band" id="curriculum">
+    <div class="shell">
+      <div class="section-head"><p class="eyebrow">Six-week programme</p><h2>Learn step by step</h2><p class="lede">A practical learning pathway that moves from foundations to a final applied project.</p></div>
+      <div class="academy-grid">
+        <article class="academy-card academy-week"><p class="cap__num">WEEK 01</p><h3>Introduction to AI &amp; Prompt Engineering</h3><p>AI concepts, useful tools, prompt structure and responsible use.</p></article>
+        <article class="academy-card academy-week"><p class="cap__num">WEEK 02</p><h3>AI for Education &amp; Research</h3><p>Learning support, research workflows, fact-checking and source evaluation.</p></article>
+        <article class="academy-card academy-week"><p class="cap__num">WEEK 03</p><h3>AI for Content Creation &amp; Graphic Design</h3><p>Creative briefs, image concepts, writing and presentation workflows.</p></article>
+        <article class="academy-card academy-week"><p class="cap__num">WEEK 04</p><h3>AI for Entrepreneurship &amp; Business</h3><p>Business ideas, customer research, planning and productivity.</p></article>
+        <article class="academy-card academy-week"><p class="cap__num">WEEK 05</p><h3>Productivity, Career Growth &amp; Freelancing</h3><p>Workflows, portfolios, professional communication and career applications.</p></article>
+        <article class="academy-card academy-week"><p class="cap__num">WEEK 06</p><h3>Projects, Assessment &amp; Certification</h3><p>Build and present an applied project for assessment.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages">
+    <div class="shell">
+      <div class="section-head"><p class="eyebrow">Programme packages</p><h2>Choose your package</h2><p class="academy-muted academy-small">Fees below reflect the programme information supplied by DMGN. Confirm current availability and payment instructions with the academy before making payment.</p></div>
+      <div class="academy-grid">
+        <article class="academy-card"><h3>Registration Package</h3><p class="academy-price">₦2,000</p><p>Registration, community access and digital resources.</p><a class="btn btn--ghost" href="#register" data-select-package="Registration Package — ₦2,000">Choose package</a></article>
+        <article class="academy-card"><h3>Student Package</h3><p class="academy-price">₦20,000</p><p>Six-week training, workbook, projects and certificate, subject to successful completion.</p><a class="btn btn--primary" href="#register" data-select-package="Student Package — ₦20,000">Choose package</a></article>
+        <article class="academy-card"><h3>Teacher Package</h3><p class="academy-price">₦30,000</p><p>Professional training, advanced resources and certification, subject to successful completion.</p><a class="btn btn--ghost" href="#register" data-select-package="Teacher Package — ₦30,000">Choose package</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section academy-band">
+    <div class="shell">
+      <div class="section-head"><p class="eyebrow">Schools &amp; organizations</p><h2>Bring AI learning to your institution</h2><p class="lede">DMGN welcomes enquiries from schools, NGOs, youth groups and institutions interested in workshops, intensive training or customized six-week programmes.</p></div>
+      <div class="academy-steps">
+        <article class="academy-step"><h3>Share your needs</h3><p>Tell us about your institution, audience and learning goals.</p></article>
+        <article class="academy-step"><h3>Plan a programme</h3><p>Discuss the delivery format, training focus and proposed schedule.</p></article>
+        <article class="academy-step"><h3>Confirm arrangements</h3><p>DMGN will respond to discuss scope, availability and next steps.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="register">
+    <div class="shell">
+      <div class="section-head academy-form-wrap">
+        <p class="eyebrow">Registration &amp; enquiries</p><h2>Take your next step with AI</h2>
+        <p class="lede">Choose the form that matches your interest. Submitting prepares an email to DMGN; your application is not received until you send that email from your email application.</p>
+      </div>
+      <div class="academy-form-wrap">
+        <div class="academy-tabs" role="tablist" aria-label="Registration type">
+          <button type="button" role="tab" id="tab-individual" aria-controls="panel-individual" aria-selected="true">Individual registration</button>
+          <button type="button" role="tab" id="tab-institution" aria-controls="panel-institution" aria-selected="false">School / organisation</button>
+          <button type="button" role="tab" id="tab-partner" aria-controls="panel-partner" aria-selected="false">Volunteer / partner</button>
+        </div>
+
+        <section class="academy-panel" id="panel-individual" role="tabpanel" aria-labelledby="tab-individual">
+          <form class="form cap academy-form" data-mail-form data-form-title="AI Academy individual registration">
+            <div class="form-grid">
+              <div><label for="ind-name">Full name *</label><input class="control" id="ind-name" name="Full name" autocomplete="name" required></div>
+              <div><label for="ind-email">Email address *</label><input class="control" id="ind-email" name="Email" type="email" autocomplete="email" required></div>
+              <div><label for="ind-phone">Phone number *</label><input class="control" id="ind-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+              <div><label for="ind-state">State / location</label><input class="control" id="ind-state" name="State / location" autocomplete="address-level1"></div>
+              <div><label for="ind-role">I am a *</label><select class="control" id="ind-role" name="Participant category" required><option value="">Choose one</option><option>Student</option><option>Teacher / Educator</option><option>Researcher</option><option>Entrepreneur</option><option>Professional</option><option>Community member</option><option>Other</option></select></div>
+              <div><label for="ind-package">Package *</label><select class="control" id="ind-package" name="Selected package" required><option value="">Choose a package</option><option>Registration Package — ₦2,000</option><option>Student Package — ₦20,000</option><option>Teacher Package — ₦30,000</option></select></div>
+              <div><label for="ind-school">School / institution</label><input class="control" id="ind-school" name="School / institution" autocomplete="organization"></div>
+              <div><label for="ind-experience">AI experience</label><select class="control" id="ind-experience" name="Current AI experience"><option value="">Choose one</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></div>
+            </div>
+            <div><label for="ind-goals">Why would you like to join?</label><textarea class="control" id="ind-goals" name="Learning goals" rows="4" placeholder="Tell us what you hope to learn or achieve."></textarea></div>
+            <label class="academy-check"><input type="checkbox" name="Contact consent" value="Yes" required><span>I agree that DMGN may contact me about this registration. *</span></label>
+            <p class="academy-status" data-form-status role="status" aria-live="polite"></p>
+            <button class="btn btn--primary" type="submit">Prepare registration email</button>
+          </form>
+        </section>
+
+        <section class="academy-panel" id="panel-institution" role="tabpanel" aria-labelledby="tab-institution" hidden>
+          <form class="form cap academy-form" data-mail-form data-form-title="AI Academy institutional training enquiry">
+            <div class="form-grid">
+              <div><label for="org-name">Institution / organisation *</label><input class="control" id="org-name" name="Institution / organisation" required></div>
+              <div><label for="org-contact">Contact person *</label><input class="control" id="org-contact" name="Contact person" required></div>
+              <div><label for="org-email">Email *</label><input class="control" id="org-email" name="Email" type="email" required></div>
+              <div><label for="org-phone">Phone *</label><input class="control" id="org-phone" name="Phone" type="tel" required></div>
+              <div><label for="org-type">Organisation type</label><select class="control" id="org-type" name="Organisation type"><option value="">Choose one</option><option>School</option><option>University / tertiary institution</option><option>NGO</option><option>Youth group</option><option>Business</option><option>Government / public institution</option><option>Other</option></select></div>
+              <div><label for="org-location">Location</label><input class="control" id="org-location" name="Location"></div>
+              <div><label for="org-audience">Estimated participants</label><input class="control" id="org-audience" name="Estimated participants" type="number" min="1" max="100000"></div>
+              <div><label for="org-format">Preferred format</label><select class="control" id="org-format" name="Preferred format"><option value="">Choose one</option><option>One-day workshop</option><option>Intensive training</option><option>Six-week programme</option><option>Not sure — discuss with DMGN</option></select></div>
+            </div>
+            <div><label for="org-needs">Training needs and preferred dates</label><textarea class="control" id="org-needs" name="Training needs and preferred dates" rows="4"></textarea></div>
+            <label class="academy-check"><input type="checkbox" name="Contact consent" value="Yes" required><span>I agree that DMGN may contact our organisation about this enquiry. *</span></label>
+            <p class="academy-status" data-form-status role="status" aria-live="polite"></p>
+            <button class="btn btn--primary" type="submit">Prepare institutional enquiry</button>
+          </form>
+        </section>
+
+        <section class="academy-panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" hidden>
+          <form class="form cap academy-form" data-mail-form data-form-title="DMGN AI Academy volunteer and partnership enquiry">
+            <div class="form-grid">
+              <div><label for="partner-name">Full name / organisation *</label><input class="control" id="partner-name" name="Name / organisation" required></div>
+              <div><label for="partner-email">Email *</label><input class="control" id="partner-email" name="Email" type="email" required></div>
+              <div><label for="partner-phone">Phone</label><input class="control" id="partner-phone" name="Phone" type="tel"></div>
+              <div><label for="partner-kind">I am interested in *</label><select class="control" id="partner-kind" name="Interest" required><option value="">Choose one</option><option>Volunteering</option><option>Mentoring</option><option>Training facilitation</option><option>Institutional partnership</option><option>Sponsorship discussion</option><option>Community outreach</option></select></div>
+            </div>
+            <div><label for="partner-skills">Relevant skills / organisation background</label><textarea class="control" id="partner-skills" name="Skills / background" rows="3"></textarea></div>
+            <div><label for="partner-message">How would you like to contribute?</label><textarea class="control" id="partner-message" name="Proposed contribution" rows="4"></textarea></div>
+            <label class="academy-check"><input type="checkbox" name="Contact consent" value="Yes" required><span>I agree that DMGN may contact me about this enquiry. *</span></label>
+            <p class="academy-status" data-form-status role="status" aria-live="polite"></p>
+            <button class="btn btn--primary" type="submit">Prepare partnership email</button>
+          </form>
+        </section>
+        <p class="hint mt-4">Privacy note: this static page does not store or transmit form data to a server. Your email application opens with the details you entered. Do not include passwords, payment card details or other sensitive information. Payment instructions will be confirmed directly by DMGN.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section academy-band academy-faq" id="faq">
+    <div class="shell">
+      <div class="section-head"><p class="eyebrow">Need to know</p><h2>Frequently asked questions</h2></div>
+      <details><summary>Who can join DMGN AI Academy?</summary><p>Students, teachers, researchers, entrepreneurs, professionals and community members can apply.</p></details>
+      <details><summary>How long is the programme?</summary><p>The certificate programme is structured as a six-week course.</p></details>
+      <details><summary>Will I receive a certificate?</summary><p>Certificates are intended for participants who successfully complete the programme and its assessment requirements.</p></details>
+      <details><summary>How do I pay?</summary><p>Do not send money to an unverified account. DMGN will confirm payment instructions directly after reviewing your enquiry.</p></details>
+      <details><summary>Does submitting this form complete my registration?</summary><p>No. This static form prepares an email. You must send the email from your email application, and DMGN must confirm receipt and next steps.</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">Stay connected</p><h2>Join our learning communities</h2>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.facebook.com/share/g/1FQDXpuKDu/" target="_blank" rel="noopener noreferrer">Facebook community</a>
+          <a class="btn btn--ghost" href="https://whatsapp.com/channel/0029Vb98ZcREawdxonbhOp26" target="_blank" rel="noopener noreferrer">WhatsApp channel</a>
+          <a class="btn btn--ghost" href="mailto:contactdmgn@gmail.com">Email DMGN</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="academy-footer">
+  <div class="shell">
+    <h2>Deeni Maiyaki Global Network (DMGN)</h2>
+    <p>Artificial Intelligence Academy 2026/2027</p>
+    <p><a href="mailto:contactdmgn@gmail.com">contactdmgn@gmail.com</a> · <a href="tel:+2349067628213">+234 906 762 8213</a></p>
+    <p class="academy-small">Learn AI. Create Opportunities. Transform Communities.</p>
+    <p class="academy-small">© <span id="academy-year">2026</span> Deeni Maiyaki Global Network. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
 <script>
-const KEY='dmgnAcademyAdmin_v1';
-const defaults={
- packages:[{name:'Registration',fee:2000},{name:'Student',fee:20000},{name:'Teacher',fee:30000}],
- registrations:[],cohorts:['2026/2027 - Cohort 1'],certificates:[],
- settings:{email:'contactdmgn@gmail.com',name:'DMGN AI Academy'}
-};
-let db=loadDB();
-function loadDB(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
-function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-function money(n){return new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(Number(n)||0)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showPage(name){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb').textContent=({overview:'Overview',registrations:'Registrations',programmes:'Programmes & fees',cohorts:'Cohorts',certificates:'Certificates',reports:'Reports & export',settings:'Settings'})[name];document.getElementById('sidebar').classList.remove('open');renderAll()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-function renderAll(){renderStats();renderRecent();renderRegistrations();renderPackages();renderCohorts();renderCertificates();renderSelects();document.getElementById('settingEmail').value=db.settings.email;document.getElementById('settingName').value=db.settings.name}
-function renderStats(){let r=db.registrations;let paid=r.filter(x=>x.payment==='Paid');let revenue=paid.reduce((s,x)=>s+Number(db.packages.find(p=>p.name===x.package)?.fee||0),0);document.getElementById('statTotal').textContent=r.length;document.getElementById('statReview').textContent=r.filter(x=>['Pending','Under review'].includes(x.status)).length;document.getElementById('statPaid').textContent=paid.length;document.getElementById('statRevenue').textContent=money(revenue)}
-function renderRecent(){let rows=[...db.registrations].slice(-5).reverse();document.getElementById('recentRows').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.email)}</div></td><td>${esc(x.package)}</td><td><span class="pill ${x.status==='Approved'?'approved':x.status==='Rejected'?'rejected':'pending'}">${esc(x.status)}</span></td></tr>`).join(''):'<tr><td colspan="3" class="empty">No registrations saved yet.</td></tr>';document.getElementById('packageSummary').innerHTML=db.packages.map(p=>`<p style="display:flex;justify-content:space-between;border-bottom:1px solid #edf0f4;padding:5px 0"><span>${esc(p.name)}</span><b>${money(p.fee)}</b></p>`).join('')}
-function renderRegistrations(){let q=(document.getElementById('searchInput')?.value||'').toLowerCase(),s=document.getElementById('statusFilter')?.value||'',p=document.getElementById('paymentFilter')?.value||'';let rows=db.registrations.filter(x=>(!q||[x.name,x.email,x.phone,x.institution].join(' ').toLowerCase().includes(q))&&(!s||x.status===s)&&(!p||x.payment===p)).slice().reverse();document.getElementById('registrationRows').innerHTML=rows.map(x=>`<tr><td><div class="person">${esc(x.name)}</div><div class="muted">${esc(x.state||'')}</div></td><td>${esc(x.email)}<div class="muted">${esc(x.phone)}</div></td><td>${esc(x.package)}</td><td><span class="pill ${x.status==='Approved'?'approved':x.status==='Rejected'?'rejected':x.status==='Under review'?'review':'pending'}">${esc(x.status)}</span></td><td><span class="pill ${x.payment==='Paid'?'paid':'unpaid'}">${esc(x.payment)}</span></td><td class="actions-cell"><button class="btn small" onclick="editRegistration('${x.id}')">Edit</button><button class="btn small danger" onclick="deleteRegistration('${x.id}')">Delete</button></td></tr>`).join('');document.getElementById('regEmpty').style.display=rows.length?'none':'block'}
-function renderPackages(){document.getElementById('packageFields').innerHTML=db.packages.map((p,i)=>`<div class="form-field"><label>${esc(p.name)} package fee (₦)</label><input type="number" min="0" id="fee${i}" value="${Number(p.fee)}"></div>`).join('');let sel=document.getElementById('package');sel.innerHTML=db.packages.map(p=>`<option>${esc(p.name)}</option>`).join('')}
-function savePackages(){db.packages.forEach((p,i)=>p.fee=Math.max(0,Number(document.getElementById('fee'+i).value)||0));saveDB();alert('Package fees saved locally.')}
-function renderCohorts(){document.getElementById('cohortList').innerHTML=db.cohorts.length?db.cohorts.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #edf0f4"><b>${esc(c)}</b><button class="btn small danger" onclick="removeCohort(${i})">Remove</button></div>`).join(''):'<p class="muted">No cohorts created.</p>'}
-function renderSelects(){let opts=db.registrations.map(r=>`<option value="${r.id}">${esc(r.name)} — ${esc(r.email)}</option>`).join('');document.getElementById('assignApplicant').innerHTML=opts||'<option value="">No applicants</option>';document.getElementById('certApplicant').innerHTML=opts||'<option value="">No applicants</option>';document.getElementById('assignCohort').innerHTML=db.cohorts.map(c=>`<option>${esc(c)}</option>`).join('')}
-function renderCertificates(){document.getElementById('certificateRows').innerHTML=db.certificates.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.ref)}</td><td>${esc(c.date)}</td></tr>`).join('');document.getElementById('certEmpty').style.display=db.certificates.length?'none':'block'}
-function openRegistration(){document.getElementById('registrationForm').reset();document.getElementById('editId').value='';document.getElementById('modalTitle').textContent='Add registration';document.getElementById('formSuccess').style.display='none';document.getElementById('regModal').classList.add('open')}
-function closeRegistration(){document.getElementById('regModal').classList.remove('open')}
-function editRegistration(id){let x=db.registrations.find(r=>r.id===id);if(!x)return;openRegistration();document.getElementById('modalTitle').textContent='Edit registration';document.getElementById('editId').value=x.id;[['fullName','name'],['email','email'],['phone','phone'],['state','state'],['institution','institution'],['package','package'],['appStatus','status'],['payment','payment'],['reason','reason']].forEach(([a,b])=>document.getElementById(a).value=x[b]||'');document.getElementById('consent').checked=!!x.consent}
-document.getElementById('registrationForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('editId').value;let x={id:id||('reg_'+Date.now()),name:document.getElementById('fullName').value.trim(),email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),state:document.getElementById('state').value.trim(),institution:document.getElementById('institution').value.trim(),package:document.getElementById('package').value,status:document.getElementById('appStatus').value,payment:document.getElementById('payment').value,reason:document.getElementById('reason').value.trim(),consent:document.getElementById('consent').checked,updatedAt:new Date().toISOString()};if(!x.name||!x.email||!x.phone)return;if(id){let i=db.registrations.findIndex(r=>r.id===id);if(i>=0)db.registrations[i]=x}else{x.createdAt=x.updatedAt;db.registrations.push(x)}saveDB();closeRegistration();showPage('registrations')});
-function deleteRegistration(id){if(!confirm('Delete this registration from this browser?'))return;db.registrations=db.registrations.filter(x=>x.id!==id);db.certificates=db.certificates.filter(x=>x.id!==id);saveDB()}
-function addCohort(){let c=prompt('Enter cohort name:');if(c&&c.trim()&&!db.cohorts.includes(c.trim())){db.cohorts.push(c.trim());saveDB()}}
-function removeCohort(i){if(confirm('Remove this cohort label? Applicant records will keep their current cohort text.')){db.cohorts.splice(i,1);saveDB()}}
-function assignCohort(){let id=document.getElementById('assignApplicant').value,c=document.getElementById('assignCohort').value,r=db.registrations.find(x=>x.id===id);if(!r||!c)return alert('Select an applicant and cohort.');r.cohort=c;saveDB();alert('Cohort assigned locally.')}
-function issueCertificate(){let id=document.getElementById('certApplicant').value,ref=document.getElementById('certRef').value.trim(),r=db.registrations.find(x=>x.id===id);if(!r||!ref)return alert('Select an applicant and enter a reference.');if(db.certificates.some(c=>c.ref===ref))return alert('That certificate reference already exists.');db.certificates.push({id,name:r.name,ref,date:new Date().toLocaleDateString('en-GB')});saveDB();document.getElementById('certRef').value='';alert('Certificate record saved locally.')}
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-function exportCSV(){let cols=['name','email','phone','state','institution','package','status','payment','cohort','reason','createdAt'];let lines=[cols.join(','),...db.registrations.map(r=>cols.map(k=>csvCell(r[k])).join(','))];downloadFile('dmgn-academy-registrations.csv','text/csv;charset=utf-8',lines.join('\n'))}
-function backupData(){downloadFile('dmgn-academy-backup.json','application/json',JSON.stringify(db,null,2))}
-function downloadFile(name,type,content){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function restoreData(){let f=document.getElementById('restoreFile').files[0];if(!f)return alert('Choose a JSON backup first.');let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.registrations)||!Array.isArray(x.packages))throw Error();if(!confirm('Replace current local dashboard data with this backup?'))return;db={...structuredClone(defaults),...x};saveDB();alert('Backup restored.')}catch(e){alert('This file is not a valid DMGN dashboard backup.')}};reader.readAsText(f)}
-function saveSettings(){db.settings.email=document.getElementById('settingEmail').value.trim();db.settings.name=document.getElementById('settingName').value.trim();saveDB();alert('Settings saved locally.')}
-function clearData(){if(!confirm('Permanently clear all DMGN dashboard data saved in this browser?'))return;localStorage.removeItem(KEY);db=structuredClone(defaults);renderAll();alert('Local data cleared.')}
-renderAll();
+(function(){
+  "use strict";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activateTab(tab, moveFocus){
+    tabs.forEach(function(item){
+      var active = item === tab;
+      item.setAttribute("aria-selected", active ? "true" : "false");
+      item.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach(function(panel){
+      panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+    });
+    if(moveFocus) tab.focus();
+  }
+  tabs.forEach(function(tab, index){
+    tab.addEventListener("click", function(){ activateTab(tab, false); });
+    tab.addEventListener("keydown", function(event){
+      var next = index;
+      if(event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if(event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if(event.key === "Home") next = 0;
+      else if(event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateTab(tabs[next], true);
+    });
+  });
+  if(tabs.length) activateTab(tabs[0], false);
+
+  document.querySelectorAll("[data-select-package]").forEach(function(link){
+    link.addEventListener("click", function(){
+      var select = document.getElementById("ind-package");
+      if(select) select.value = link.getAttribute("data-select-package");
+      activateTab(document.getElementById("tab-individual"), false);
+    });
+  });
+
+  function cleanText(value){ return String(value || "").replace(/\r/g, "").trim(); }
+  document.querySelectorAll("[data-mail-form]").forEach(function(form){
+    form.addEventListener("submit", function(event){
+      event.preventDefault();
+      var status = form.querySelector("[data-form-status]");
+      if(!form.reportValidity()){
+        if(status) status.textContent = "Please complete the required fields before continuing.";
+        return;
+      }
+      var data = new FormData(form);
+      var lines = [];
+      data.forEach(function(value, key){
+        if(key !== "Contact consent" && cleanText(value)) lines.push(key + ": " + cleanText(value));
+      });
+      lines.push("Contact consent: " + (data.get("Contact consent") ? "Yes" : "No"));
+      lines.push("", "Submitted via: DMGN AI Academy website");
+      var title = form.getAttribute("data-form-title") || "DMGN AI Academy enquiry";
+      var subject = title;
+      var body = lines.join("\n");
+      if(status) status.textContent = "Opening your email application. Review the details and press Send to submit your enquiry.";
+      var mailto = "mailto:contactdmgn@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = mailto;
+    });
+  });
+
+  var year = document.getElementById("academy-year");
+  if(year) year.textContent = String(new Date().getFullYear());
+})();
 </script>
 </body>
 </html>
