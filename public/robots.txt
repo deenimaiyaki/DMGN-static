@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.deenimaiyaki.name.ng/sitemap.xml
+Sitemap: https://www.deenimaiyaki.com.ng/sitemap.xml
